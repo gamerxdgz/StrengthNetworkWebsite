@@ -926,3 +926,78 @@ a,button,.world-tile,.mode-image,.vote-image{scroll-margin-top:100px}
  .hero-copy,.hero-play,.hero-index{animation:none!important}
  .world-tile:hover{transform:none}
 }
+
+
+/* Winter refinement: clear hero hierarchy, soft glass surfaces, original snow. */
+:root{--sn-radius:20px;--sn-shadow:0 18px 54px rgba(16,43,62,.10)}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(150,202,225,.17),transparent 42%),linear-gradient(180deg,#f4f8fb 0%,#edf3f7 52%,#f7fafc 100%);color:#142f43}
+[data-theme="dark"] body{background:radial-gradient(ellipse at 50% -15%,rgba(100,166,197,.14),transparent 42%),linear-gradient(180deg,#071522 0%,#0a1b2a 54%,#081522 100%);color:#edf7fc}
+.site-header{min-height:76px;padding-inline:clamp(18px,3.2vw,48px);background:rgba(247,251,253,.88);border-bottom:1px solid rgba(44,83,107,.12);backdrop-filter:blur(22px) saturate(150%)}
+[data-theme="dark"] .site-header{background:rgba(6,17,29,.86);border-color:rgba(178,220,239,.12)}
+.brand-mark{border-radius:12px;box-shadow:0 5px 16px rgba(9,30,46,.14)}
+.desktop-nav{border:1px solid rgba(52,91,114,.12);border-radius:14px;background:rgba(255,255,255,.82);padding:5px;box-shadow:0 5px 20px rgba(35,73,96,.05)}
+[data-theme="dark"] .desktop-nav{background:rgba(255,255,255,.045);border-color:rgba(172,212,232,.12)}
+.desktop-nav a{border-radius:9px;padding:10px 12px;color:#5d7688}
+[data-theme="dark"] .desktop-nav a{color:#a9bfce}
+.desktop-nav a.active{background:linear-gradient(135deg,#e6f5fb,#cfe8f3);color:#173a50;box-shadow:none}
+[data-theme="dark"] .desktop-nav a.active{background:linear-gradient(135deg,#d8f3ff,#91c9e2);color:#092033}
+.header-cta,.hero-play,.button-primary,.discord-button,.ribbon-copy-button,.copy-button{border-radius:10px}
+.hero{width:min(1320px,calc(100% - 40px));margin:24px auto 0}
+.hero-image{height:clamp(330px,37vw,500px);border:1px solid rgba(87,130,155,.24);border-radius:22px;overflow:hidden;box-shadow:0 22px 60px rgba(16,43,62,.13);background:linear-gradient(120deg,#122b3f,#244d66 52%,#0c1d2d)}
+.hero-image .media-img{filter:blur(2px) brightness(.56) saturate(.72);transform:scale(1.045);animation:hero-image-settle 1.1s ease-out both}
+.hero-image:before{background:linear-gradient(90deg,rgba(5,18,30,.74),rgba(5,18,30,.26) 58%,rgba(5,18,30,.14)),linear-gradient(0deg,rgba(5,18,30,.48),transparent 60%)}
+.hero-image:after{border:1px solid rgba(230,248,255,.12);border-radius:inherit}
+.image-note{left:28px;bottom:25px;color:#e3f5fc}
+.hero-image-caption{position:absolute;z-index:2;right:28px;bottom:24px;display:flex;align-items:center;gap:9px;color:#e4f5fc;font-size:9px;font-weight:800;letter-spacing:.15em}
+.hero-caption-dot{width:7px;height:7px;border-radius:50%;background:#a9dced;box-shadow:0 0 0 5px rgba(169,220,237,.15)}
+.hero-bottom{width:min(1120px,calc(100% - 64px));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:44px;margin:0 auto;padding:42px 0 34px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.hero-copy{max-width:760px;min-width:0}
+.hero h1{margin:14px 0 14px;font-size:clamp(54px,6.8vw,88px);line-height:.96;letter-spacing:-.075em;color:#142f43}
+.hero h1 span{color:#639bb8}
+[data-theme="dark"] .hero h1{color:#f1f8fc}
+[data-theme="dark"] .hero h1 span{color:#9bcde2}
+.hero-copy p{max-width:580px;color:#5e7789;font-size:14px;line-height:1.85}
+[data-theme="dark"] .hero-copy p{color:#b1c5d3}
+.eyebrow{color:#5788a3}
+[data-theme="dark"] .eyebrow{color:#a8d9ed}
+.hero-play{margin:0;justify-self:end;align-self:center;box-shadow:0 9px 24px rgba(75,153,190,.13)}
+.connect-ribbon{margin-top:4px;border-radius:16px;box-shadow:var(--sn-shadow)}
+.intro,.world-section,.rules-section,.help-section,.team-section{border-color:rgba(65,105,129,.16)}
+.world-tile,.mode-image,.vote-image{border-radius:16px}
+.world-tile,.mode-card,.vote-card,.rules-panel,.store-panel,.community-panel{border-radius:16px}
+.mode-card,.vote-card,.rules-panel,.store-panel,.community-panel{box-shadow:0 14px 42px rgba(14,43,62,.07)}
+.server-line,.store-status{border-radius:10px}
+.rules-panel summary{border-radius:12px}
+.help-item summary{border-radius:8px}
+.toast{border-radius:12px}
+.button-secondary{border-radius:10px}
+.world-tile:hover{transform:translateY(-4px)}
+.header-cta,.hero-play,.button-primary,.discord-button,.button-secondary,.copy-button,.ribbon-copy-button{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s,background .28s}
+.will-reveal{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.snowfall{position:fixed;inset:0;z-index:120;overflow:hidden;pointer-events:none;contain:strict}
+.snowflake{position:absolute;top:-24px;left:var(--x);color:rgba(255,255,255,var(--alpha));font-family:ui-sans-serif,system-ui,sans-serif;font-size:var(--size);line-height:1;text-shadow:0 1px 5px rgba(100,160,190,.24);user-select:none;animation:sn-snow-fall var(--duration) linear var(--delay) infinite}
+@keyframes sn-snow-fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:var(--alpha)}90%{opacity:var(--alpha)}100%{transform:translate3d(var(--drift),110vh,0) rotate(240deg);opacity:0}}
+@keyframes hero-image-settle{from{opacity:.55;transform:scale(1.08)}to{opacity:1;transform:scale(1.045)}}
+@media(max-width:860px){
+ .hero{width:calc(100% - 28px);margin-top:14px}
+ .hero-image{height:clamp(290px,55vw,430px);border-radius:16px}
+ .hero-bottom{width:calc(100% - 24px);grid-template-columns:1fr;gap:20px;padding:28px 0 24px}
+ .hero-play{justify-self:start}
+}
+@media(max-width:620px){
+ .site-header{min-height:64px}
+ .hero{width:calc(100% - 20px);margin-top:10px}
+ .hero-image{height:290px;border-radius:14px}
+ .image-note{left:16px;bottom:16px;font-size:7px}
+ .hero-image-caption{right:14px;bottom:15px;font-size:7px}
+ .hero-bottom{width:calc(100% - 20px);gap:16px;padding:23px 0 21px}
+ .hero h1{font-size:clamp(43px,11.8vw,60px)}
+ .hero-copy p{font-size:12px}
+ .hero-play{min-height:42px}
+ .snowflake{font-size:calc(var(--size)*.82)}
+}
+@media(prefers-reduced-motion:reduce){
+ .snowflake{animation:none;display:none}
+ .hero-image .media-img{animation:none;transform:scale(1.045)}
+}
+@media print{.snowfall{display:none}}

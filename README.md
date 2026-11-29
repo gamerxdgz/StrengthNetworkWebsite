@@ -9,21 +9,21 @@ Open `index.html` in a browser, or run a local static server from the project fo
 ## Project structure
 
 - `index.html` — semantic page structure, navigation, platform connection details and calls to action
-- `styles.css` — responsive design system, original field-grid artwork, responsive platform panels and motion
+- `styles.css` — responsive design system, original winter-metallic artwork, responsive platform panels and motion
 - `script.js` — mobile navigation, robust clipboard copy, graceful image fallbacks, loading state and accessible motion behavior
 - Store navigation currently leads to an honest placeholder; replace it with the team's verified official checkout URL before launch.
 - `assets/` — original StrengthNetwork screenshots (add the files listed below)
 
-## Add your server screenshots
+## Add your server screenshots\n\nThe visual direction is deep winter purple, frosted lavender and metallic silver. The main gallery uses real server screenshots of spawn, PvP, RTP and leaderboards. The spawn image also anchors the hero.
 
 Place your own screenshots in `assets/` with these exact names:
 
 | File | Used for | Suggested dimensions |
 |---|---|---:|
-| `hero.webp` | Wide top hero | 1920 × 900 |
-| `java.webp` | Java gameplay panel | 1600 × 1000 |
-| `bedrock.webp` | Bedrock gameplay panel | 1600 × 1000 |
-| `eaglercraft.webp` | Eaglercraft gameplay panel | 1600 × 1000 |
+| `spawn.webp` | Winter spawn hero and gallery | 1920 × 1100 |
+| `pvp.webp` | PvP arena gallery | 1600 × 1000 |
+| `rtp.webp` | Random teleport gallery | 1600 × 1000 |
+| `leaderboards.webp` | Player leaderboard gallery | 1600 × 1000 |
 | `community.webp` | Vote/community panel | 1600 × 1000 |
 
 The CSS artwork remains visible if an image has not been added yet. The hero image loads eagerly; lower-page images use lazy loading.
@@ -39,7 +39,7 @@ The CSS artwork remains visible if an image has not been added yet. The hero ima
 - The page is static HTML, CSS and JavaScript. It does not require a paid API, subscription, build service or runtime account.
 - The page uses no framework or build step.
 
-## Page sections
+## Page sections\n\n- Explore — spawn, PvP, RTP and leaderboard screenshot gallery
 
 - Home — original network identity and primary route into the site
 - Play — Java, Bedrock and Eaglercraft connection details with copy controls

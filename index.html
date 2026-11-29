@@ -21,7 +21,7 @@
     <a class="brand" href="#home" aria-label="StrengthNetwork home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a>
     <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#home" class="is-active">Home</a><a href="#world">Explore</a><a href="#play">Play</a><a href="#guide">How to join</a><a href="#store">Store</a><a href="#support">Support</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#community">Community</a>
+      <a href="#home" class="is-active">Home</a><a href="#world">Explore</a><a href="#play">Play</a><a href="#guide">How to join</a><a href="#store">Store</a><a href="#team">Team</a><a href="#support">Support</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#community">Community</a>
     </nav>
     <div class="header-tools"><button class="theme-button" type="button" aria-label="Switch theme" title="Switch theme">☾</button><a class="button button-small" href="#play">PLAY NOW <span>↗</span></a></div>
   </header>
@@ -127,7 +127,69 @@
       </div>
     </section>
 
-    <section class="support section-shell" id="support" aria-labelledby="support-title">
+        <section class="team section-shell" id="team" aria-labelledby="team-title">
+      <div class="team-main">
+        <div class="section-index">07 OUR TEAM</div>
+        <h2 id="team-title">BUILT BY<br><span>THE COMMUNITY.</span></h2>
+        <p>Our staff team helps keep StrengthNetwork welcoming and fair. Interested in helping out? Submit an application below.</p>
+        <a class="button team-apply-button" href="#apply">APPLY NOW <span>→</span></a>
+      </div>
+      <aside class="team-aside">
+        <div class="team-aside-top"><span class="team-mark">SN</span><span>STRENGTHNETWORK STAFF</span></div>
+        <div class="team-aside-line"></div>
+        <h3>WANT TO JOIN<br><span>THE TEAM?</span></h3>
+        <p>We're always interested in hearing from helpful and responsible community members.</p>
+        <a class="team-text-link" href="#apply">EXPLORE THE APPLICATION <span>↗</span></a>
+      </aside>
+    </section>
+
+    <section class="application section-shell" id="apply" aria-labelledby="application-title">
+      <div class="application-intro">
+        <div class="section-index">08 GET INVOLVED</div>
+        <h2 id="application-title">JOIN THE<br><span>STAFF TEAM.</span></h2>
+        <p>Fill out the application below. Our team will review your answers through Discord.</p>
+        <div class="application-note"><span>01 / APPLICATION</span><p>Take your time and answer honestly. Helpful, thoughtful applications give the team a better understanding of how you could contribute.</p></div>
+      </div>
+      <div class="application-card">
+        <div class="application-card-head"><div><small>STRENGTHNETWORK STAFF</small><h3>Staff application</h3></div><span class="application-step">01</span></div>
+        <form class="application-form" id="staff-application-form" novalidate>
+          <div class="application-field">
+            <label for="application-minecraft">Minecraft username</label>
+            <input id="application-minecraft" name="minecraftUsername" type="text" autocomplete="off" minlength="2" maxlength="32" placeholder="Your Minecraft username" required>
+          </div>
+          <div class="application-field">
+            <label for="application-discord">Discord username</label>
+            <input id="application-discord" name="discordUsername" type="text" autocomplete="off" minlength="2" maxlength="64" placeholder="Your Discord username" required>
+          </div>
+          <div class="application-field">
+            <label for="application-position">Position you're applying for</label>
+            <input id="application-position" name="position" type="text" minlength="2" maxlength="60" placeholder="e.g. Moderator, Helper, Builder" required>
+          </div>
+          <div class="application-field">
+            <label for="application-time">How long have you played on StrengthNetwork?</label>
+            <input id="application-time" name="playtime" type="text" minlength="2" maxlength="120" placeholder="e.g. Around 6 months" required>
+          </div>
+          <div class="application-field application-field-wide">
+            <label for="application-why">Why should we choose you?</label>
+            <textarea id="application-why" name="whyChooseYou" rows="4" minlength="20" maxlength="1500" placeholder="Tell us about your strengths and how you would help the community..." required></textarea>
+          </div>
+          <div class="application-field application-field-wide">
+            <label for="application-cheating">What would you do if you caught someone cheating?</label>
+            <textarea id="application-cheating" name="cheatingResponse" rows="4" minlength="20" maxlength="1200" placeholder="Explain how you would handle the situation fairly..." required></textarea>
+          </div>
+          <div class="application-field application-field-wide">
+            <label for="application-availability">When are you usually available?</label>
+            <textarea id="application-availability" name="availability" rows="3" minlength="5" maxlength="300" placeholder="Include your usual days and general time zone..." required></textarea>
+          </div>
+          <div class="application-trap" aria-hidden="true"><label for="application-website">Leave this field empty</label><input id="application-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="button application-submit" type="submit"><span>SUBMIT APPLICATION</span><b>→</b></button>
+          <p class="application-status" id="application-status" role="status" aria-live="polite">Online applications are not connected yet. Please contact the team through the official Discord until the application service is configured.</p>
+        </form>
+        <p class="application-privacy">Never include passwords, recovery codes, payment information, or private account details.</p>
+      </div>
+    </section>
+
+<section class="support section-shell" id="support" aria-labelledby="support-title">
       <div class="support-intro">
         <div class="section-index">09 SUPPORT CENTER</div>
         <h2 id="support-title">NEED<br><span>HELP?</span></h2>
@@ -184,7 +246,7 @@
     <section class="community section-shell" id="community"><div class="community-panel"><div><div class="section-index">STAY IN THE LOOP</div><h2>Join the<br>conversation.</h2><p>Get updates, meet other players and find help from the community.</p></div><a class="button" href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">JOIN DISCORD ↗</a></div></section>
   </main>
 
-  <footer class="footer"><div class="footer-inner section-shell"><a class="brand" href="#home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a><div class="footer-links"><div><b>EXPLORE</b><a href="#play">Play</a><a href="#guide">How to join</a><a href="#vote">Vote</a><a href="#help">Help</a></div><div><b>COMMUNITY</b><a href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">Discord</a><a href="#community">Get involved</a></div><div><b>NETWORK</b><a href="#rules">Rules</a><a href="#store">Store</a><a href="#support">Support</a></div></div><div class="footer-bottom"><span>© 2026 STRENGTHNETWORK</span><span>NOT AN OFFICIAL MINECRAFT PRODUCT.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
+  <footer class="footer"><div class="footer-inner section-shell"><a class="brand" href="#home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a><div class="footer-links"><div><b>EXPLORE</b><a href="#play">Play</a><a href="#guide">How to join</a><a href="#vote">Vote</a><a href="#help">Help</a></div><div><b>COMMUNITY</b><a href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">Discord</a><a href="#community">Get involved</a></div><div><b>NETWORK</b><a href="#rules">Rules</a><a href="#store">Store</a><a href="#team">Our team</a><a href="#apply">Apply</a><a href="#support">Support</a></div></div><div class="footer-bottom"><span>© 2026 STRENGTHNETWORK</span><span>NOT AN OFFICIAL MINECRAFT PRODUCT.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
   <dialog class="image-viewer" aria-label="Screenshot viewer">
     <div class="viewer-top"><span class="viewer-caption">STRENGTHNETWORK GALLERY</span><button class="viewer-close" type="button" aria-label="Close image viewer">×</button></div>
     <button class="viewer-arrow viewer-prev" type="button" aria-label="Previous image">‹</button>

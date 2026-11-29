@@ -21,3 +21,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #8b70e8;outline-offset:4p
 .hero-image:before,.hero-image:after,.mode-image:before,.mode-image:after,.vote-image:before{z-index:1}
 .hero-image-light,.hero-image-land{z-index:2}
 .hero-image .image-note,.mode-image>span,.mode-image .image-corner,.vote-image>span{z-index:3}
+
+
+/* Store destination is intentionally gated until the team confirms its official URL. */
+.store-section{padding-bottom:105px}
+.store-panel{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:42px 48px;border:1px solid #e7e3f2;border-radius:18px;background:linear-gradient(115deg,#f0edfb 0%,#fff 58%,#f4f2fa 100%);box-shadow:0 16px 42px #30245c0d}
+.store-copy{max-width:560px}
+.store-copy h2{font:700 clamp(38px,4.5vw,55px)/.98 var(--display);letter-spacing:-.06em;margin:12px 0}
+.store-copy h2 span{color:var(--accent)}
+.store-copy p{max-width:490px;margin:0;color:#73717d;font-size:13px;line-height:1.75}
+.store-status{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:14px 17px;border:1px solid #e4e0ef;border-radius:8px;background:#fff;color:#6e6684;font-size:9px;font-weight:800;letter-spacing:.11em}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#9b8acb;box-shadow:0 0 0 4px #eeeafb}
+@media(max-width:680px){.store-section{padding-bottom:75px}.store-panel{display:block;padding:30px 24px}.store-copy h2{font-size:44px}.store-status{display:inline-flex;margin-top:23px;font-size:8px;padding:12px}}

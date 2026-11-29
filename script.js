@@ -18,8 +18,8 @@ const applyTheme = (theme) => {
   });
   if (themeMeta) themeMeta.setAttribute("content", light ? "#f3f8fb" : "#07111d");
 };
-let savedTheme = "light";
-try { savedTheme = localStorage.getItem("sn-theme") === "dark" ? "dark" : "light"; } catch {}
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("sn-theme") === "light" ? "light" : "dark"; } catch {}
 applyTheme(savedTheme);
 themeButtons.forEach((button) => button.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";

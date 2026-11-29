@@ -176,3 +176,31 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-35% 0px -55% 0px" });
   observedSections.forEach((section) => activeObserver.observe(section));
 }
+
+
+// Original decorative Minecraft-inspired snowfall. No external library or assets.
+(() => {
+  const layer = document.querySelector(".snowfall");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!layer || reduceMotion.matches) return;
+  const count = window.matchMedia("(max-width: 620px)").matches ? 15 : 26;
+  const glyphs = ["❄","✣","❅"];
+  for (let i = 0; i < count; i += 1) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = glyphs[i % glyphs.length];
+    flake.style.setProperty("--x", `${(i * 37 + 11) % 100}%`);
+    flake.style.setProperty("--size", `${7 + ((i * 13) % 9)}px`);
+    flake.style.setProperty("--alpha", `${0.22 + ((i * 7) % 35) / 100}`);
+    flake.style.setProperty("--duration", `${17 + ((i * 11) % 18)}s`);
+    flake.style.setProperty("--delay", `-${(i * 3) % 27}s`);
+    flake.style.setProperty("--drift", `${((i * 19) % 65) - 32}px`);
+    layer.append(flake);
+  }
+  document.addEventListener("visibilitychange", () => {
+    layer.style.animationPlayState = document.hidden ? "paused" : "running";
+    layer.querySelectorAll(".snowflake").forEach((flake) => {
+      flake.style.animationPlayState = document.hidden ? "paused" : "running";
+    });
+  });
+})();

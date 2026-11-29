@@ -6,7 +6,7 @@ const applyTheme = (theme) => {
   const light = theme === "light";
   document.documentElement.dataset.theme = light ? "light" : "dark";
   themeButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(light));
+    button.setAttribute("aria-pressed", String(!light));
     button.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
     button.title = light ? "Switch to dark mode" : "Switch to light mode";
     const icon = button.querySelector(".theme-icon");
@@ -40,7 +40,10 @@ if (document.readyState === "complete") {
 
 // Hide missing local image files gracefully so the original CSS artwork remains visible.
 document.querySelectorAll(".media-img").forEach((image) => {
+  const markLoaded = () => image.classList.add("is-loaded");
+  image.addEventListener("load", markLoaded, { once: true });
   image.addEventListener("error", () => image.classList.add("media-img-unavailable"), { once: true });
+  if (image.complete && image.naturalWidth > 0) markLoaded();
 });
 
 const menuButton = document.querySelector(".menu-toggle");

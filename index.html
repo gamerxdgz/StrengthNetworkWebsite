@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101714">
+  <meta name="theme-color" content="#100d19">
   <meta name="description" content="Find your place on StrengthNetwork. Connect through Java, Bedrock or Eaglercraft, support the network and join the community.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="StrengthNetwork — Find Your Strength">
@@ -19,7 +19,7 @@
   <header class="site-header">
     <a class="brand" href="#home" aria-label="StrengthNetwork home"><span class="brand-mark">S</span><span>STRENGTH<span class="brand-light">NETWORK</span></span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#connect">Play</a><a href="#vote">Vote</a><a href="#store">Store</a><a href="#team">Staff</a><a href="#help">Help</a><a href="#community">Community</a>
+      <a class="active" href="#home">Home</a><a href="#world">Explore</a><a href="#connect">Play</a><a href="#leaderboards">Leaderboards</a><a href="#vote">Vote</a><a href="#store">Store</a><a href="#team">Staff</a><a href="#help">Help</a><a href="#community">Community</a>
     </nav>
     <a class="header-cta" href="#connect">PLAY NOW <span>↗</span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
@@ -28,12 +28,12 @@
   <main id="main-content">
     <section class="hero" id="home">
       <!-- Replace .hero-image with an original StrengthNetwork server screenshot when ready. -->
-      <div class="hero-image image-placeholder"><img class="media-img" src="assets/hero.webp" alt="StrengthNetwork server world" fetchpriority="high" decoding="async"><div class="hero-image-light"></div><div class="hero-image-land"></div><span class="image-note">STRENGTHNETWORK / SERVER WORLD</span></div>
+      <div class="hero-image image-placeholder"><img class="media-img" src="assets/spawn.webp" alt="StrengthNetwork winter spawn" fetchpriority="high" decoding="async"><div class="hero-image-light"></div><div class="hero-image-land"></div><span class="image-note">STRENGTHNETWORK / WINTER SPAWN</span></div>
       <div class="hero-bottom">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> MULTI-EDITION MINECRAFT NETWORK</div>
+          <div class="eyebrow"><span></span> A WINTER WORLD / MULTI-EDITION NETWORK</div>
           <h1>FIND YOUR<br><span>STRENGTH.</span></h1>
-          <p>Three ways in. One community to make your own. Choose your edition, connect in seconds, and find your next place to play.</p>
+          <p>Explore the network, compete with the community, and make your mark. Choose your edition and find your next place to play.</p>
         </div>
         <a class="hero-play" href="#connect">CHOOSE YOUR EDITION <span>↘</span></a>
       </div>
@@ -42,9 +42,19 @@
 
     <section class="intro section-wrap" id="intro">
       <div class="section-label">THE NETWORK AT A GLANCE <span>— 001</span></div>
-      <div class="intro-row"><h2>Your world.<br><span>Your way in.</span></h2><p>StrengthNetwork brings Java, Bedrock and browser players together. Pick the version you use below and follow the connection details.</p></div>
+      <div class="intro-row"><h2>A colder world.<br><span>A new challenge.</span></h2><p>Discover the winter spawn, jump into PvP, explore through RTP, and climb the leaderboards. Java, Bedrock and browser players are welcome.</p></div>
     </section>
 
+
+    <section class="world-section section-wrap" id="world" aria-labelledby="world-title">
+      <div class="world-heading"><div><div class="section-label">EXPLORE THE NETWORK <span>— 001</span></div><h2 id="world-title">Find your<br><span>next adventure.</span></h2></div><p>From the winter spawn to competitive arenas and unexplored terrain, get a first look at what StrengthNetwork has to offer.</p></div>
+      <div class="world-grid">
+        <article class="world-tile world-spawn"><img class="media-img" src="assets/spawn.webp" alt="StrengthNetwork winter spawn" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>01 / THE HUB</small><h3>Winter Spawn</h3><p>Your starting point on the network.</p></div></article>
+        <article class="world-tile"><img class="media-img" src="assets/pvp.webp" alt="StrengthNetwork PvP arena" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>02 / COMPETE</small><h3>PvP Arena</h3><p>Test your skills against other players.</p></div></article>
+        <article class="world-tile"><img class="media-img" src="assets/rtp.webp" alt="StrengthNetwork RTP world" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>03 / EXPLORE</small><h3>Random Teleport</h3><p>Head out and discover somewhere new.</p></div></article>
+        <article class="world-tile world-leaderboard" id="leaderboards"><img class="media-img" src="assets/leaderboards.webp" alt="StrengthNetwork player leaderboards" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>04 / MAKE YOUR MARK</small><h3>Leaderboards</h3><p>See who's making moves across the network.</p></div></article>
+      </div>
+    </section>
     <section class="modes section-wrap" id="connect">
       <div class="mode-row">
         <!-- Replace this artwork with a server-owned Java gameplay screenshot. -->

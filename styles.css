@@ -190,6 +190,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .help-section{grid-template-columns:1fr;gap:24px}
 }
 @media(max-width:620px){
+ .header-cta{display:none}
  .section-wrap{width:calc(100% - 36px)}
  .hero{width:calc(100% - 24px);margin-top:12px}
  .hero-image{height:300px}

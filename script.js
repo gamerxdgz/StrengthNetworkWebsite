@@ -199,6 +199,54 @@
   backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" }));
   updateScrollUI();
 
+
+  // Full-size screenshot viewer with keyboard and touch-friendly navigation.
+  const viewer = document.querySelector(".image-viewer");
+  const viewerImage = viewer?.querySelector(".viewer-image");
+  const viewerDescription = viewer?.querySelector(".viewer-description");
+  const viewerCount = viewer?.querySelector(".viewer-count");
+  const galleryItems = [...document.querySelectorAll(".world-card img,.edition-art img,.hero-visual > img")];
+  let viewerIndex = 0;
+  let viewerOpener = null;
+  const showViewerImage = index => {
+    if (!galleryItems.length || !viewerImage) return;
+    viewerIndex = (index + galleryItems.length) % galleryItems.length;
+    const source = galleryItems[viewerIndex];
+    viewerImage.src = source.currentSrc || source.src;
+    viewerImage.alt = source.alt || "StrengthNetwork screenshot";
+    if (viewerDescription) viewerDescription.textContent = source.alt || "StrengthNetwork screenshot";
+    if (viewerCount) viewerCount.textContent = (viewerIndex + 1) + " / " + galleryItems.length;
+  };
+  const openViewer = (index, opener) => {
+    if (!viewer?.showModal) return;
+    viewerOpener = opener;
+    showViewerImage(index);
+    viewer.showModal();
+    viewer.querySelector(".viewer-close")?.focus();
+  };
+  galleryItems.forEach((image, index) => {
+    image.closest(".world-card,.edition-art,.hero-visual")?.addEventListener("click", () => openViewer(index, image));
+    image.closest(".world-card,.edition-art,.hero-visual")?.setAttribute("role", "button");
+    image.closest(".world-card,.edition-art,.hero-visual")?.setAttribute("tabindex", "0");
+    image.closest(".world-card,.edition-art,.hero-visual")?.setAttribute("aria-label", "View screenshot: " + (image.alt || "StrengthNetwork"));
+    image.closest(".world-card,.edition-art,.hero-visual")?.addEventListener("keydown", event => {
+      if (event.target !== event.currentTarget || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      openViewer(index, image);
+    });
+  });
+  viewer?.querySelector(".viewer-close")?.addEventListener("click", () => viewer.close());
+  viewer?.querySelector(".viewer-prev")?.addEventListener("click", () => showViewerImage(viewerIndex - 1));
+  viewer?.querySelector(".viewer-next")?.addEventListener("click", () => showViewerImage(viewerIndex + 1));
+  viewer?.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer?.addEventListener("close", () => viewerOpener?.closest(".world-card,.edition-art,.hero-visual")?.focus());
+  viewer?.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") { event.preventDefault(); showViewerImage(viewerIndex - 1); }
+    if (event.key === "ArrowRight") { event.preventDefault(); showViewerImage(viewerIndex + 1); }
+  });
+
   if ("IntersectionObserver" in window) {
     const links = [...document.querySelectorAll(".nav a")];
     const sections = [...document.querySelectorAll("main section[id]")];

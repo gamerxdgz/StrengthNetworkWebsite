@@ -277,3 +277,16 @@ html,body,.site-header,.mode-card,.vote-card,.store-panel,.community-panel,.rule
 [data-theme="light"] .button-secondary:hover{background:#e7f0f5;border-color:#477b96}
 @media(max-width:860px){[data-theme="light"] .desktop-nav{background:#f7fbf9;border-color:#d5e2e9}}
 @media(prefers-reduced-motion:reduce){html,body,.site-header,.mode-card,.vote-card,.store-panel,.community-panel,.rules-panel,.world-tile,.mode-image,.vote-image,.store-status,.server-line,.help-item{transition:none}}
+
+
+/* Final surface polish: softer geometry and restrained winter depth. */
+.hero-image,.world-tile,.mode-image,.vote-image{border-radius:14px}
+.mode-card,.vote-card,.store-panel,.community-panel,.rules-panel{border-radius:12px}
+.server-line,.store-status,.copy-button,.button-secondary,.header-cta,.hero-play,.button-primary,.discord-button{border-radius:7px}
+.theme-toggle{border-radius:50%}
+.world-tile,.mode-image,.vote-image{box-shadow:0 14px 38px #020b1426}
+.world-tile:hover,.mode-image:hover,.vote-image:hover{border-color:#719bb2}
+.mode-card:hover,.rules-panel:hover,.store-panel:hover,.community-panel:hover{border-color:#45677f}
+[data-theme="light"] .world-tile,[data-theme="light"] .mode-image,[data-theme="light"] .vote-image{box-shadow:0 14px 38px #345a7014}
+[data-theme="light"] .mode-card:hover,[data-theme="light"] .rules-panel:hover,[data-theme="light"] .store-panel:hover,[data-theme="light"] .community-panel:hover{border-color:#9ab9ca}
+@media(max-width:620px){.hero-image,.world-tile,.mode-image,.vote-image{border-radius:10px}.mode-card,.vote-card,.store-panel,.community-panel,.rules-panel{border-radius:10px}}

@@ -21,8 +21,9 @@
     <nav class="desktop-nav" aria-label="Main navigation">
       <a class="active" href="#home">Home</a><a href="#world">Explore</a><a href="#connect">Play</a><a href="#leaderboards">Leaderboards</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#store">Store</a><a href="#team">Staff</a><a href="#help">Help</a><a href="#community">Community</a>
     </nav>
-    <a class="header-cta" href="#connect">PLAY NOW <span>↗</span></a>
-    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+    <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="true" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button><a class="header-cta" href="#connect">PLAY NOW <span>↗</span></a></div>
+    <button class="theme-toggle theme-toggle-mobile" type="button" aria-label="Switch to dark mode" aria-pressed="true" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+    <button class="menu-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -52,24 +53,24 @@
       <div class="world-grid">
         <article class="world-tile world-spawn"><img class="media-img" src="assets/spawn.png" alt="StrengthNetwork winter spawn" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>01 / THE HUB</small><h3>Winter Spawn</h3><p>Your starting point on the network.</p></div></article>
         <article class="world-tile"><img class="media-img" src="assets/pvp.png" alt="StrengthNetwork PvP arena" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>02 / COMPETE</small><h3>PvP Arena</h3><p>Test your skills against other players.</p></div></article>
-        <article class="world-tile"><img class="media-img" src="assets/rtp.webp" alt="StrengthNetwork RTP world" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>03 / EXPLORE</small><h3>Random Teleport</h3><p>Head out and discover somewhere new.</p></div></article>
+        <article class="world-tile"><img class="media-img" src="assets/rtp.png" alt="StrengthNetwork RTP world" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>03 / EXPLORE</small><h3>Random Teleport</h3><p>Head out and discover somewhere new.</p></div></article>
         <article class="world-tile world-leaderboard" id="leaderboards"><img class="media-img" src="assets/leaderboards.png" alt="StrengthNetwork player leaderboards" loading="lazy" decoding="async"><div class="world-tile-shade"></div><div class="world-tile-copy"><small>04 / MAKE YOUR MARK</small><h3>Leaderboards</h3><p>See who's making moves across the network.</p></div></article>
       </div>
     </section>
     <section class="modes section-wrap" id="connect">
       <div class="mode-row">
         
-        <div class="mode-image mode-java image-placeholder"><img class="media-img" src="assets/java.webp" alt="StrengthNetwork Java gameplay" loading="lazy" decoding="async"><span>JAVA EDITION</span><i class="image-corner">01</i></div>
+        <div class="mode-image mode-java image-placeholder"><img class="media-img" src="assets/java.png" alt="StrengthNetwork Java gameplay" loading="lazy" decoding="async"><span>JAVA EDITION</span><i class="image-corner">01</i></div>
         <article class="mode-card"><div class="card-kicker">01 / DESKTOP</div><h3>Java Edition</h3><p>Connect from Minecraft Java on desktop and join the network.</p><div class="server-line"><div><small>SERVER ADDRESS</small><strong>strengthnetwork.org</strong></div><button class="copy-button" data-copy="strengthnetwork.org">COPY IP</button></div></article>
       </div>
       <div class="mode-row reverse">
         
-        <div class="mode-image mode-bedrock image-placeholder"><img class="media-img" src="assets/bedrock.webp" alt="StrengthNetwork Bedrock gameplay" loading="lazy" decoding="async"><span>BEDROCK EDITION</span><i class="image-corner">02</i></div>
+        <div class="mode-image mode-bedrock image-placeholder"><img class="media-img" src="assets/bedrock.png" alt="StrengthNetwork Bedrock gameplay" loading="lazy" decoding="async"><span>BEDROCK EDITION</span><i class="image-corner">02</i></div>
         <article class="mode-card"><div class="card-kicker">02 / CROSS-PLATFORM</div><h3>Bedrock Edition</h3><p>Play from supported mobile, console and Windows Bedrock devices.</p><div class="server-line"><div><small>SERVER ADDRESS</small><strong>strengthnetwork.org</strong></div><button class="copy-button" data-copy="strengthnetwork.org">COPY IP</button></div><div class="port-line">PORT <b>19132</b></div></article>
       </div>
       <div class="mode-row">
         
-        <div class="mode-image mode-eagle image-placeholder"><img class="media-img" src="assets/eaglercraft.webp" alt="StrengthNetwork Eaglercraft gameplay" loading="lazy" decoding="async"><span>EAGLERCRAFT</span><i class="image-corner">03</i></div>
+        <div class="mode-image mode-eagle image-placeholder"><img class="media-img" src="assets/eaglercraft.png" alt="StrengthNetwork Eaglercraft gameplay" loading="lazy" decoding="async"><span>EAGLERCRAFT</span><i class="image-corner">03</i></div>
         <article class="mode-card"><div class="card-kicker">03 / PLAY IN YOUR BROWSER</div><h3>Eaglercraft</h3><p>Open the browser version and connect without installing a desktop client.</p><div class="server-line"><div><small>SERVER ADDRESS</small><strong>wss://strengthnetwork.org</strong></div><button class="copy-button" data-copy="wss://strengthnetwork.org">COPY</button></div></article>
       </div>
     </section>
@@ -134,7 +135,7 @@
     </section>
 
     <section class="vote-section section-wrap" id="vote">
-      <div class="vote-image image-placeholder"><img class="media-img" src="assets/community.webp" alt="StrengthNetwork community gameplay" loading="lazy" decoding="async"><span>COMMUNITY BUILT</span></div>
+      <div class="vote-image image-placeholder"><img class="media-img" src="assets/community.png" alt="StrengthNetwork community gameplay" loading="lazy" decoding="async"><span>COMMUNITY BUILT</span></div>
       <div class="vote-card"><div class="card-kicker">SUPPORT THE NETWORK</div><h2>Help us<br><span>grow.</span></h2><p>Your vote helps new players discover StrengthNetwork. Thanks for supporting the community.</p><div class="vote-links"><a class="button-primary" href="https://topeaglerservers.com/vote/33c4d166" target="_blank" rel="noopener noreferrer">VOTE ON TOP EAGLER SERVERS <span>↗</span></a><a class="button-secondary" href="https://eaglercraftservers.com/server/strengthnetwork" target="_blank" rel="noopener noreferrer">VOTE ON EAGLERCRAFT SERVERS <span>↗</span></a></div></div>
     </section>
 

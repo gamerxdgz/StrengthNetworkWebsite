@@ -9,14 +9,14 @@ Open `index.html` in a browser, or run a local static server from the project fo
 ## Project structure
 
 - `index.html` — semantic page structure, navigation, platform connection details and calls to action
-- `styles.css` — responsive design system, original winter-metallic artwork, responsive platform panels and motion
+- `styles.css` — responsive design system, original winter and ice-inspired artwork, responsive platform panels and motion
 - `script.js` — mobile navigation, robust clipboard copy, graceful image fallbacks, loading state and accessible motion behavior
 - Store navigation currently leads to an honest placeholder; replace it with the team's verified official checkout URL before launch.
 - `assets/` — original StrengthNetwork screenshots and optional background image (add the files listed below)
 
 ## Add your server screenshots
 
-The visual direction is deep winter purple, frosted lavender and metallic silver. The main gallery uses real server screenshots of spawn, PvP, RTP and leaderboards. The spawn image also anchors the hero.
+The visual direction is midnight navy, icy blue and frosted silver. The main gallery uses real server screenshots of spawn, PvP, RTP and leaderboards. The spawn image also anchors the hero.
 
 Place your own screenshots in `assets/` with these exact names:
 

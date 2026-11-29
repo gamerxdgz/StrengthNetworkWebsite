@@ -480,3 +480,6 @@ body{background:#f3f7fa;color:#142a3b}
 .media-img.is-loaded{opacity:1}
 .media-img.media-img-unavailable{display:none}
 @media(prefers-reduced-motion:reduce){.media-img{transition:none}}
+
+[data-theme="light"] .loader{background:#f3f7fa;color:#183449}
+[data-theme="dark"] .loader{background:#07111d;color:#f3f8fc}

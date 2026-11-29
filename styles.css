@@ -473,3 +473,10 @@ body{background:#f3f7fa;color:#142a3b}
 [data-theme="dark"] .toast{border-color:#52758d;background:#102235;color:#f1f8fc;box-shadow:0 12px 36px #0008}
 [data-theme="dark"] .desktop-nav a:focus-visible,[data-theme="dark"] a:focus-visible,[data-theme="dark"] button:focus-visible,[data-theme="dark"] summary:focus-visible{outline-color:#b9e5f5}
 @media(max-width:860px){[data-theme="dark"] .desktop-nav{background:#081522;border-color:#34536a}}
+
+
+/* Image arrival is softened without delaying page interaction. */
+.media-img{opacity:0;transition:opacity .42s ease,transform .6s var(--ease)}
+.media-img.is-loaded{opacity:1}
+.media-img.media-img-unavailable{display:none}
+@media(prefers-reduced-motion:reduce){.media-img{transition:none}}

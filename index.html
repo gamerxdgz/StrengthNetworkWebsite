@@ -9,7 +9,7 @@
   <meta property="og:title" content="StrengthNetwork — Find Your Strength">
   <meta property="og:description" content="One network. Three ways to play. Join the StrengthNetwork Minecraft community.">
   <title>StrengthNetwork — Find Your Strength</title>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sn-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sn-theme")==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark"}</script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -24,7 +24,7 @@
   <header class="site-header">
     <a class="brand" href="#home" aria-label="StrengthNetwork home"><span class="brand-mark" aria-hidden="true">SN</span><span>STRENGTH<span class="brand-light">NETWORK</span></span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#world">Explore</a><a href="#connect">Play</a><a href="#leaderboards">Leaderboards</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#store">Store</a><a href="#team">Staff</a><a href="#help">Help</a><a href="#community">Community</a>
+      <a class="active" href="#home">Home</a><a href="#world">Explore</a><a href="#connect">Play</a><a href="#leaderboards">Rankings</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#community">Community</a>
     </nav>
     <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button><a class="header-cta" href="#connect">PLAY NOW <span>↗</span></a></div>
     <button class="theme-toggle theme-toggle-mobile" type="button" aria-label="Switch to dark mode" aria-pressed="true" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
@@ -34,16 +34,23 @@
   <main id="main-content">
     <section class="hero" id="home">
       
-      <div class="hero-image image-placeholder"><img class="media-img" src="assets/spawn.png" alt="StrengthNetwork winter spawn" fetchpriority="high" decoding="async"><div class="hero-image-light"></div><div class="hero-image-land"></div><span class="image-note">STRENGTHNETWORK / WINTER SPAWN</span></div>
+      <div class="hero-image image-placeholder"><img class="media-img" src="assets/spawn.png" alt="StrengthNetwork winter spawn" fetchpriority="high" decoding="async"><div class="hero-image-light"></div><div class="hero-image-land"></div><span class="image-note">STRENGTHNETWORK <span>·</span> WINTER REALM</span></div>
       <div class="hero-bottom">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> A WINTER WORLD / MULTI-EDITION NETWORK</div>
+          <div class="eyebrow"><span></span> A WINTER WORLD <span class="eyebrow-divider">/</span> MULTI-EDITION NETWORK</div>
           <h1>FIND YOUR<br><span>STRENGTH.</span></h1>
           <p>Explore the network, compete with the community, and make your mark. Choose your edition and find your next place to play.</p>
         </div>
-        <a class="hero-play" href="#connect">CHOOSE YOUR EDITION <span>↘</span></a>
+        <a class="hero-play" href="#connect">EXPLORE THE NETWORK <span>↘</span></a>
       </div>
       <div class="hero-index">01 <i></i> STRENGTHNETWORK</div>
+    </section>
+
+    <section class="connect-ribbon section-wrap" aria-label="Quick server connection">
+      <div class="ribbon-copy"><span class="ribbon-pulse"></span><span>READY TO PLAY?</span><small>JOIN THE STRENGTHNETWORK</small></div>
+      <div class="ribbon-address"><span>JAVA SERVER ADDRESS</span><strong>strengthnetwork.org</strong></div>
+      <button class="ribbon-copy-button" type="button" data-copy="strengthnetwork.org">COPY IP <span>↗</span></button>
+      <a class="ribbon-more" href="#connect">ALL EDITIONS <span>→</span></a>
     </section>
 
     <section class="intro section-wrap" id="intro">

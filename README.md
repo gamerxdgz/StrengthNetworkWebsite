@@ -34,9 +34,19 @@ The CSS artwork remains visible if an image has not been added yet. The hero ima
 - The design takes broad inspiration from modern Minecraft community-site conventions, not any one site's proprietary implementation.
 - No ArchMC logo, screenshots, source code, copy, or other proprietary assets are included.
 - Only use screenshots made by the StrengthNetwork team or assets the team has permission to publish.
-- DM Sans and Space Grotesk are distributed under the SIL Open Font License and loaded from Google Fonts. For self-hosting, use official font files and retain their license notices.
-- No analytics, tracking scripts, advertisements, third-party JavaScript libraries, or external image hosts are used.
+- Typography uses the visitor's installed system fonts; there are no remotely hosted font requests.
+- No analytics, tracking scripts, advertisements, third-party JavaScript libraries, external font services, or external image hosts are used.
+- The page is static HTML, CSS and JavaScript. It does not require a paid API, subscription, build service or runtime account.
 - The page uses no framework or build step.
+
+## Page sections
+
+- Home — original network identity and primary route into the site
+- Play — Java, Bedrock and Eaglercraft connection details with copy controls
+- Vote — the currently listed voting destination
+- Store — intentionally unlinked until the team confirms its official shop URL
+- Help — short answers based only on the connection information currently published
+- Staff and Community — directs visitors to the published Discord invite
 
 ## Before production
 

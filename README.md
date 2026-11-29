@@ -12,7 +12,7 @@ Open `index.html` in a browser, or run a local static server from the project fo
 - `styles.css` — responsive design system, original winter-metallic artwork, responsive platform panels and motion
 - `script.js` — mobile navigation, robust clipboard copy, graceful image fallbacks, loading state and accessible motion behavior
 - Store navigation currently leads to an honest placeholder; replace it with the team's verified official checkout URL before launch.
-- `assets/` — original StrengthNetwork screenshots (add the files listed below)
+- `assets/` — original StrengthNetwork screenshots and optional background image (add the files listed below)
 
 ## Add your server screenshots\n\nThe visual direction is deep winter purple, frosted lavender and metallic silver. The main gallery uses real server screenshots of spawn, PvP, RTP and leaderboards. The spawn image also anchors the hero.
 
@@ -25,8 +25,12 @@ Place your own screenshots in `assets/` with these exact names:
 | `rtp.webp` | Random teleport gallery | 1600 × 1000 |
 | `leaderboards.webp` | Player leaderboard gallery | 1600 × 1000 |
 | `community.webp` | Vote/community panel | 1600 × 1000 |
+| `java.webp` | Java gameplay panel | 1600 × 1000 |
+| `bedrock.webp` | Bedrock gameplay panel | 1600 × 1000 |
+| `eaglercraft.webp` | Eaglercraft gameplay panel | 1600 × 1000 |
+| `background.png` | Optional site-wide background layer | 1920 × 1080 or larger |
 
-The CSS artwork remains visible if an image has not been added yet. The hero image loads eagerly; lower-page images use lazy loading.
+The CSS artwork remains visible if a screenshot has not been added yet. The optional `background.png` adds a subdued site-wide backdrop; a dark overlay keeps text and panels readable. The hero image loads eagerly; lower-page images use lazy loading.
 
 ## Originality, licensing and safety
 

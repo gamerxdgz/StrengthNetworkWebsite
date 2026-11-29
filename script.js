@@ -1,27 +1,27 @@
 "use strict";
 
-const themeButton = document.querySelector(".theme-toggle");
-const themeIcon = themeButton?.querySelector(".theme-icon");
+const themeButtons = [...document.querySelectorAll(".theme-toggle")];
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const applyTheme = (theme) => {
   const light = theme === "light";
   document.documentElement.dataset.theme = light ? "light" : "dark";
-  if (themeButton) {
-    themeButton.setAttribute("aria-pressed", String(light));
-    themeButton.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
-    themeButton.title = light ? "Switch to dark mode" : "Switch to light mode";
-  }
-  if (themeIcon) themeIcon.textContent = light ? "☾" : "☼";
+  themeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(light));
+    button.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    button.title = light ? "Switch to dark mode" : "Switch to light mode";
+    const icon = button.querySelector(".theme-icon");
+    if (icon) icon.textContent = light ? "☾" : "☼";
+  });
   if (themeMeta) themeMeta.setAttribute("content", light ? "#f3f8fb" : "#07111d");
 };
 let savedTheme = "light";
 try { savedTheme = localStorage.getItem("sn-theme") === "dark" ? "dark" : "light"; } catch {}
 applyTheme(savedTheme);
-themeButton?.addEventListener("click", () => {
+themeButtons.forEach((button) => button.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
   applyTheme(next);
   try { localStorage.setItem("sn-theme", next); } catch {}
-});
+}));
 
 
 const loader = document.querySelector("#loader");

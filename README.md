@@ -47,6 +47,8 @@ The CSS artwork remains visible if a screenshot has not been added yet. The opti
 
 ## Page sections
 
+- Minecraft Server Rules and Discord Chat Rules are published in the Rules section.
+- Voting links are provided for Top Eagler Servers and Eaglercraft Servers.
 - Explore — spawn, PvP, RTP and leaderboard screenshot gallery
 
 - Home — original network identity and primary route into the site

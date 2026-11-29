@@ -21,7 +21,7 @@
     <a class="brand" href="#home" aria-label="StrengthNetwork home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a>
     <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#home" class="is-active">Home</a><a href="#world">Explore</a><a href="#play">Play</a><a href="#guide">How to join</a><a href="#store">Store</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#community">Community</a>
+      <a href="#home" class="is-active">Home</a><a href="#world">Explore</a><a href="#play">Play</a><a href="#guide">How to join</a><a href="#store">Store</a><a href="#support">Support</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#community">Community</a>
     </nav>
     <div class="header-tools"><button class="theme-button" type="button" aria-label="Switch theme" title="Switch theme">☾</button><a class="button button-small" href="#play">PLAY NOW <span>↗</span></a></div>
   </header>
@@ -127,6 +127,54 @@
       </div>
     </section>
 
+    <section class="support section-shell" id="support" aria-labelledby="support-title">
+      <div class="support-intro">
+        <div class="section-index">09 SUPPORT CENTER</div>
+        <h2 id="support-title">NEED<br><span>HELP?</span></h2>
+        <p>Having an issue or need help from our team? Create a private support ticket and we'll get back to you.</p>
+        <ul class="support-benefits" aria-label="Support benefits">
+          <li><span>✓</span> Private ticket link</li>
+          <li><span>✓</span> Reply directly to staff</li>
+          <li><span>✓</span> No account required</li>
+        </ul>
+      </div>
+      <div class="support-card">
+        <div class="support-card-head">
+          <div><small>PRIVATE SUPPORT</small><h3>Open a ticket</h3></div>
+          <span class="support-lock" aria-hidden="true">⌑</span>
+        </div>
+        <form class="support-form" id="support-form" novalidate>
+          <div class="support-field">
+            <label for="support-name">Your name / Minecraft username</label>
+            <input id="support-name" name="name" type="text" autocomplete="nickname" maxlength="48" minlength="2" placeholder="e.g. PlayerName" required>
+          </div>
+          <div class="support-field">
+            <label for="support-category">Category</label>
+            <select id="support-category" name="category" required>
+              <option value="General Support">General Support</option>
+              <option value="Player Report">Player Report</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Purchase / Donation">Purchase / Donation</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="support-field">
+            <label for="support-subject">Subject</label>
+            <input id="support-subject" name="subject" type="text" maxlength="100" minlength="3" placeholder="Briefly describe the issue" required>
+          </div>
+          <div class="support-field">
+            <label for="support-message">Message</label>
+            <textarea id="support-message" name="message" rows="5" maxlength="4000" minlength="10" placeholder="Tell our team what happened and include relevant details..." required></textarea>
+            <small class="support-field-hint">Please don't include passwords, payment details, or other sensitive information.</small>
+          </div>
+          <div class="support-trap" aria-hidden="true"><label for="support-website">Leave this field empty</label><input id="support-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="button support-submit" type="submit"><span>CREATE SUPPORT TICKET</span><b>→</b></button>
+          <p class="support-form-status" id="support-status" role="status" aria-live="polite">Support ticket submissions are not connected yet. Please use the official Discord while the team sets up the ticket service.</p>
+        </form>
+        <div class="support-return-note"><span>↗</span> Keep your private ticket link safe so you can return to the conversation.</div>
+      </div>
+    </section>
+
     <section class="help section-shell" id="help"><div><div class="section-index">QUICK ANSWERS <span>006</span></div><h2>Before you<br><span>jump in.</span></h2></div><div class="help-list">
       <details><summary>Which address should I use?</summary><p>Use the Java address for Minecraft Java. Bedrock uses the same address with port 19132. Eaglercraft uses the secure WebSocket address shown above.</p></details>
       <details><summary>How do I get help?</summary><p>Join the official StrengthNetwork Discord and use the support channels provided by the server team.</p></details>
@@ -136,7 +184,7 @@
     <section class="community section-shell" id="community"><div class="community-panel"><div><div class="section-index">STAY IN THE LOOP</div><h2>Join the<br>conversation.</h2><p>Get updates, meet other players and find help from the community.</p></div><a class="button" href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">JOIN DISCORD ↗</a></div></section>
   </main>
 
-  <footer class="footer"><div class="footer-inner section-shell"><a class="brand" href="#home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a><div class="footer-links"><div><b>EXPLORE</b><a href="#play">Play</a><a href="#guide">How to join</a><a href="#vote">Vote</a><a href="#help">Help</a></div><div><b>COMMUNITY</b><a href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">Discord</a><a href="#community">Get involved</a></div><div><b>NETWORK</b><a href="#rules">Rules</a><a href="#store">Store</a></div></div><div class="footer-bottom"><span>© 2026 STRENGTHNETWORK</span><span>NOT AN OFFICIAL MINECRAFT PRODUCT.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
+  <footer class="footer"><div class="footer-inner section-shell"><a class="brand" href="#home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a><div class="footer-links"><div><b>EXPLORE</b><a href="#play">Play</a><a href="#guide">How to join</a><a href="#vote">Vote</a><a href="#help">Help</a></div><div><b>COMMUNITY</b><a href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">Discord</a><a href="#community">Get involved</a></div><div><b>NETWORK</b><a href="#rules">Rules</a><a href="#store">Store</a><a href="#support">Support</a></div></div><div class="footer-bottom"><span>© 2026 STRENGTHNETWORK</span><span>NOT AN OFFICIAL MINECRAFT PRODUCT.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
   <dialog class="image-viewer" aria-label="Screenshot viewer">
     <div class="viewer-top"><span class="viewer-caption">STRENGTHNETWORK GALLERY</span><button class="viewer-close" type="button" aria-label="Close image viewer">×</button></div>
     <button class="viewer-arrow viewer-prev" type="button" aria-label="Previous image">‹</button>

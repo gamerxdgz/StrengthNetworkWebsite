@@ -14,7 +14,9 @@ Open `index.html` in a browser, or run a local static server from the project fo
 - Store navigation currently leads to an honest placeholder; replace it with the team's verified official checkout URL before launch.
 - `assets/` — original StrengthNetwork screenshots and optional background image (add the files listed below)
 
-## Add your server screenshots\n\nThe visual direction is deep winter purple, frosted lavender and metallic silver. The main gallery uses real server screenshots of spawn, PvP, RTP and leaderboards. The spawn image also anchors the hero.
+## Add your server screenshots
+
+The visual direction is deep winter purple, frosted lavender and metallic silver. The main gallery uses real server screenshots of spawn, PvP, RTP and leaderboards. The spawn image also anchors the hero.
 
 Place your own screenshots in `assets/` with these exact names:
 
@@ -43,7 +45,9 @@ The CSS artwork remains visible if a screenshot has not been added yet. The opti
 - The page is static HTML, CSS and JavaScript. It does not require a paid API, subscription, build service or runtime account.
 - The page uses no framework or build step.
 
-## Page sections\n\n- Explore — spawn, PvP, RTP and leaderboard screenshot gallery
+## Page sections
+
+- Explore — spawn, PvP, RTP and leaderboard screenshot gallery
 
 - Home — original network identity and primary route into the site
 - Play — Java, Bedrock and Eaglercraft connection details with copy controls

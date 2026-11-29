@@ -14,13 +14,14 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="snow-layer" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header">
     <a class="brand" href="#home" aria-label="StrengthNetwork home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a>
     <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#home" class="is-active">Home</a><a href="#world">Explore</a><a href="#play">Play</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#community">Community</a>
+      <a href="#home" class="is-active">Home</a><a href="#world">Explore</a><a href="#play">Play</a><a href="#guide">How to join</a><a href="#rules">Rules</a><a href="#vote">Vote</a><a href="#community">Community</a>
     </nav>
     <div class="header-tools"><button class="theme-button" type="button" aria-label="Switch theme" title="Switch theme">☾</button><a class="button button-small" href="#play">PLAY NOW <span>↗</span></a></div>
   </header>
@@ -70,6 +71,35 @@
       </div>
     </section>
 
+    <section class="guide section-shell" id="guide">
+      <div class="section-heading"><div><div class="section-index">GET CONNECTED <span>004</span></div><h2>Your first steps<br><span>start here.</span></h2></div><p>Choose your edition for a quick connection walkthrough. Server details are ready to copy whenever you need them.</p></div>
+      <div class="guide-panel">
+        <div class="guide-tabs" role="tablist" aria-label="Choose Minecraft edition">
+          <button class="guide-tab is-selected" type="button" role="tab" aria-selected="true" aria-controls="guide-java" id="tab-java" data-guide="java">JAVA</button>
+          <button class="guide-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-bedrock" id="tab-bedrock" data-guide="bedrock">BEDROCK</button>
+          <button class="guide-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-eagler" id="tab-eagler" data-guide="eagler">EAGLERCRAFT</button>
+        </div>
+        <div class="guide-content" id="guide-java" role="tabpanel" aria-labelledby="tab-java" data-guide-panel="java">
+          <div class="guide-step"><span>01</span><div><b>Open Minecraft Java Edition</b><p>Launch the Java Edition game and select Multiplayer.</p></div></div>
+          <div class="guide-step"><span>02</span><div><b>Add a server</b><p>Choose Add Server and enter the address below.</p></div></div>
+          <div class="guide-step"><span>03</span><div><b>Join StrengthNetwork</b><p>Save the entry, select it in your server list and connect.</p></div></div>
+          <div class="guide-address"><div><small>JAVA SERVER ADDRESS</small><strong>strengthnetwork.org</strong></div><button class="button button-outline" type="button" data-copy="strengthnetwork.org">COPY ADDRESS ↗</button></div>
+        </div>
+        <div class="guide-content" id="guide-bedrock" role="tabpanel" aria-labelledby="tab-bedrock" data-guide-panel="bedrock" hidden>
+          <div class="guide-step"><span>01</span><div><b>Open Minecraft Bedrock</b><p>Go to the Servers tab in the Play menu.</p></div></div>
+          <div class="guide-step"><span>02</span><div><b>Add an external server</b><p>Enter the network address and port shown below.</p></div></div>
+          <div class="guide-step"><span>03</span><div><b>Connect</b><p>Save the server entry and select it to join.</p></div></div>
+          <div class="guide-address"><div><small>BEDROCK ADDRESS · PORT</small><strong>strengthnetwork.org : 19132</strong></div><button class="button button-outline" type="button" data-copy="strengthnetwork.org">COPY ADDRESS ↗</button></div>
+        </div>
+        <div class="guide-content" id="guide-eagler" role="tabpanel" aria-labelledby="tab-eagler" data-guide-panel="eagler" hidden>
+          <div class="guide-step"><span>01</span><div><b>Open your Eaglercraft client</b><p>Use the browser client you normally play with.</p></div></div>
+          <div class="guide-step"><span>02</span><div><b>Add a server</b><p>Open the multiplayer server list and add a server address.</p></div></div>
+          <div class="guide-step"><span>03</span><div><b>Connect securely</b><p>Paste the WebSocket address below and connect.</p></div></div>
+          <div class="guide-address"><div><small>EAGLERCRAFT WEBSOCKET</small><strong>wss://strengthnetwork.org</strong></div><button class="button button-outline" type="button" data-copy="wss://strengthnetwork.org">COPY ADDRESS ↗</button></div>
+        </div>
+      </div>
+    </section>
+
     <section class="rules section-shell" id="rules">
       <div class="section-heading"><div><div class="section-index">PLAY FAIR / RESPECT THE COMMUNITY <span>004</span></div><h2>Know the<br><span>rules.</span></h2></div><p>Help keep StrengthNetwork fair, safe and welcoming. These rules apply across the network and its Discord community.</p></div>
       <div class="rules-grid">
@@ -91,7 +121,8 @@
     <section class="community section-shell" id="community"><div class="community-panel"><div><div class="section-index">STAY IN THE LOOP</div><h2>Join the<br>conversation.</h2><p>Get updates, meet other players and find help from the community.</p></div><a class="button" href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">JOIN DISCORD ↗</a></div></section>
   </main>
 
-  <footer class="footer"><div class="footer-inner section-shell"><a class="brand" href="#home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a><div class="footer-links"><div><b>EXPLORE</b><a href="#play">Play</a><a href="#vote">Vote</a><a href="#help">Help</a></div><div><b>COMMUNITY</b><a href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">Discord</a><a href="#community">Get involved</a></div><div><b>NETWORK</b><a href="#rules">Rules</a></div></div><div class="footer-bottom"><span>© 2026 STRENGTHNETWORK</span><span>NOT AN OFFICIAL MINECRAFT PRODUCT.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
+  <footer class="footer"><div class="footer-inner section-shell"><a class="brand" href="#home"><span class="brand-icon">SN</span><span class="brand-word">STRENGTH<span>NETWORK</span></span></a><div class="footer-links"><div><b>EXPLORE</b><a href="#play">Play</a><a href="#guide">How to join</a><a href="#vote">Vote</a><a href="#help">Help</a></div><div><b>COMMUNITY</b><a href="https://discord.gg/PZW9VJhan" target="_blank" rel="noopener noreferrer">Discord</a><a href="#community">Get involved</a></div><div><b>NETWORK</b><a href="#rules">Rules</a></div></div><div class="footer-bottom"><span>© 2026 STRENGTHNETWORK</span><span>NOT AN OFFICIAL MINECRAFT PRODUCT.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

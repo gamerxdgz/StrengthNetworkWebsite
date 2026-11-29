@@ -224,3 +224,24 @@ The website displays the link only after a successful response. On failure, retu
 - [ ] Publish the real privacy/retention information and tell players how to contact staff if the service is unavailable.
 
 **Important:** This repository contains the complete frontend form and integration contract, not a deployed ticket backend or Discord bot. The owner must supply/deploy those services and credentials before real tickets, private reply links, or Discord notifications can work.
+
+
+## Donations section and payment setup
+
+The Donations section explains that support is optional and may help with network costs and improvements. It deliberately does **not** collect payment information or link to an unverified checkout. The current button opens the published StrengthNetwork Discord invite so players can find official announcements.
+
+### Before enabling donations
+
+1. The StrengthNetwork owner must choose and approve the official donation/store provider and confirm the exact checkout URL.
+2. Use a reputable hosted checkout. Do not build a card-number form into this static website and do not collect card details, passwords, recovery codes, or payment credentials in Discord.
+3. Confirm the legal operator/recipient, currency, available payment methods, refund/cancellation terms, and any applicable tax or privacy disclosures before accepting payments.
+4. Publish a clear explanation of what donations support. The current wording is intentionally general; only promise specific uses or rewards after the owner verifies them.
+5. Make it clear that donations are optional and do not imply a guaranteed gameplay advantage, rank, item, or special treatment. If any perks are later offered, publish their exact terms and obtain the server owner's approval.
+6. Keep payments on the provider's secure hosted checkout. Do not place provider secret keys, API tokens, or private credentials in HTML, CSS, JavaScript, or GitHub Pages.
+7. Confirm the checkout URL directly with the owner and test it before launch. Never use a URL supplied by an unverified Discord DM or a third-party listing.
+
+### Publish the verified donation link
+
+When the owner confirms the official URL, edit the donation panel in `index.html`. Replace the current Discord call-to-action with a link to the confirmed hosted checkout, and update the status text from `OFFICIAL DONATIONS · NOT YET AVAILABLE`. Keep the fallback contact and anti-impersonation warning visible.
+
+**Current state:** donations are not enabled on this website. The section is informational only; it does not process, request, or store payments. Anyone choosing to make a payment should first confirm the official link with the StrengthNetwork owner. Minors should involve a parent or guardian before any purchase or donation.

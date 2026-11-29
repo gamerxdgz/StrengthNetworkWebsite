@@ -17,7 +17,7 @@ img{max-width:100%}
 .section-wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
 .loader{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:12px;background:#07111d;font-size:10px;font-weight:800;letter-spacing:.18em;transition:opacity .3s,visibility .3s}
 .loader.done{opacity:0;visibility:hidden}
-.loader-mark,.brand-mark{display:grid;place-items:center;border:1px solid #d7f1fc;color:#07111d;background:linear-gradient(145deg,#f0fbff,#91c7dc 65%,#648aa1)}
+.loader-mark,.brand-mark{display:grid;place-items:center;border:1px solid #263b4b;color:#f3f8fc;background:#05090e}
 .loader-mark{width:36px;height:36px;font-size:13px;font-weight:950;letter-spacing:-.09em}
 .site-header{position:sticky;top:0;z-index:100;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 max(calc((100vw - 1160px)/2),24px);border-bottom:1px solid #294257;background:#081522ed;backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;font-size:12px;font-weight:850;letter-spacing:.11em;white-space:nowrap}
@@ -241,7 +241,7 @@ html,body,.site-header,.mode-card,.vote-card,.store-panel,.community-panel,.rule
 [data-theme="light"]{color-scheme:light;--bg:#edf4f8;--bg-soft:#f5f9fc;--panel:#fff;--panel-2:#e6f0f6;--ink:#142b3b;--muted:#50697b;--quiet:#71899a;--line:#d2e0e9;--ice:#477e9b;--ice-bright:#245b78;--steel:#6e8fa4}
 [data-theme="light"] body{background:linear-gradient(180deg,#f3f8fbf5,#eaf2f7f7 50%,#f5f9fcf7),url("assets/background.png") center/cover;color:#142b3b}
 [data-theme="light"] .site-header{background:#f7fbf9ed;border-color:#d5e2e9}
-[data-theme="light"] .brand-light{color:#607b8e}
+[data-theme="light"] .brand-light{color:#607b8e}\n[data-theme="light"] .brand-mark,[data-theme="light"] .loader-mark{border-color:#263b4b;background:#05090e;color:#f3f8fc}
 [data-theme="light"] .desktop-nav a{color:#526c7d}
 [data-theme="light"] .desktop-nav a:hover,[data-theme="light"] .desktop-nav a.active{background:#e2edf3;color:#214e67}
 [data-theme="light"] .theme-toggle{background:#e5eff4;border-color:#c4d6e1;color:#254e65}

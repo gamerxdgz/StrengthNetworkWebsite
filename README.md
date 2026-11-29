@@ -22,14 +22,14 @@ Place your own screenshots in `assets/` with these exact names:
 
 | File | Used for | Suggested dimensions |
 |---|---|---:|
-| `spawn.webp` | Winter spawn hero and gallery | 1920 × 1100 |
-| `pvp.webp` | PvP arena gallery | 1600 × 1000 |
-| `rtp.webp` | Random teleport gallery | 1600 × 1000 |
-| `leaderboards.webp` | Player leaderboard gallery | 1600 × 1000 |
-| `community.webp` | Vote/community panel | 1600 × 1000 |
-| `java.webp` | Java gameplay panel | 1600 × 1000 |
-| `bedrock.webp` | Bedrock gameplay panel | 1600 × 1000 |
-| `eaglercraft.webp` | Eaglercraft gameplay panel | 1600 × 1000 |
+| `spawn.png` | Winter spawn hero and gallery (uploaded) | 1920 × 1100 |
+| `pvp.png` | PvP arena gallery (uploaded) | 1600 × 1000 |
+| `rtp.webp` | Random teleport gallery (not uploaded yet) | 1600 × 1000 |
+| `leaderboards.png` | Player leaderboard gallery (uploaded) | 1600 × 1000 |
+| `community.webp` | Vote/community panel (not uploaded yet) | 1600 × 1000 |
+| `java.webp` | Java gameplay panel (not uploaded yet) | 1600 × 1000 |
+| `bedrock.webp` | Bedrock gameplay panel (not uploaded yet) | 1600 × 1000 |
+| `eaglercraft.webp` | Eaglercraft gameplay panel (not uploaded yet) | 1600 × 1000 |
 | `background.png` | Optional site-wide background layer | 1920 × 1080 or larger |
 
 The CSS artwork remains visible if a screenshot has not been added yet. The optional `background.png` adds a subdued site-wide backdrop; a dark overlay keeps text and panels readable. The hero image loads eagerly; lower-page images use lazy loading.

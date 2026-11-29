@@ -48,3 +48,17 @@
 .world-card,.edition,.vote,.community-panel,.guide-panel{transition:border-color .35s,box-shadow .35s,transform .35s var(--ease)}.world-card:hover,.edition:hover{border-color:rgba(145,207,232,.35);box-shadow:0 18px 38px rgba(0,0,0,.13)}
 @media(max-width:600px){.guide{padding-top:62px}.guide-tabs{gap:4px;padding:8px}.guide-tab{min-width:0;flex:1;padding:10px 5px;font-size:8px}.guide-content{padding:16px}.guide-address{align-items:flex-start;flex-direction:column;padding:14px}.guide-address .button{width:100%}.back-to-top{right:14px;bottom:14px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.guide-content{animation:none}.hero-image-top .live-dot{animation:none}.back-to-top,.guide-tab,.world-card,.edition{transition:none}}
+
+
+/* Screenshot viewer */
+.world-card,.edition-art,.hero-visual{cursor:zoom-in}
+.image-viewer{width:min(1000px,calc(100% - 30px));max-width:1000px;max-height:90vh;padding:18px;border:1px solid rgba(190,228,244,.2);border-radius:20px;background:#091a29;color:#f0f8fc;box-shadow:0 30px 100px rgba(0,0,0,.55);overflow:auto}
+.image-viewer::backdrop{background:rgba(1,8,15,.82);backdrop-filter:blur(9px)}
+.image-viewer[open]{animation:viewer-in .25s var(--ease) both}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:13px}.viewer-caption,.viewer-count{color:#9bbdce;font-size:9px;font-weight:850;letter-spacing:.14em}
+.viewer-close,.viewer-arrow{display:grid;place-items:center;border:1px solid rgba(190,228,244,.2);background:rgba(255,255,255,.06);color:#f4fbff;cursor:pointer;transition:background .2s,transform .2s}.viewer-close{width:38px;height:38px;border-radius:12px;font-size:23px}.viewer-close:hover,.viewer-arrow:hover{background:rgba(154,215,240,.18)}
+.image-viewer figure{margin:0}.viewer-image{width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:12px;background:#06111b}.viewer-description{padding:12px 2px 4px;color:#e6f4fa;font-size:12px}.viewer-count{text-align:center;padding-top:10px}
+.viewer-arrow{position:absolute;top:50%;width:40px;height:48px;border-radius:12px;font-size:30px;transform:translateY(-50%)}.viewer-prev{left:25px}.viewer-next{right:25px}
+@keyframes viewer-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.image-viewer{padding:10px;border-radius:15px}.viewer-arrow{position:static;display:inline-grid;transform:none;margin-top:10px}.viewer-next{float:right}.viewer-image{max-height:62vh}}
+@media(prefers-reduced-motion:reduce){.image-viewer[open]{animation:none}}

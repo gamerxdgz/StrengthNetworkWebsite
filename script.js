@@ -14,8 +14,8 @@ const applyTheme = (theme) => {
   if (themeIcon) themeIcon.textContent = light ? "☾" : "☼";
   if (themeMeta) themeMeta.setAttribute("content", light ? "#f3f8fb" : "#07111d");
 };
-let savedTheme = "dark";
-try { savedTheme = localStorage.getItem("sn-theme") === "light" ? "light" : "dark"; } catch {}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("sn-theme") === "dark" ? "dark" : "light"; } catch {}
 applyTheme(savedTheme);
 themeButton?.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";

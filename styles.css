@@ -483,3 +483,75 @@ body{background:#f3f7fa;color:#142a3b}
 
 [data-theme="light"] .loader{background:#f3f7fa;color:#183449}
 [data-theme="dark"] .loader{background:#07111d;color:#f3f8fc}
+
+
+/* Refined motion + editorial image rhythm. */
+html{scroll-behavior:smooth}
+body{transition:background-color .45s ease,color .45s ease}
+html.theme-transition,html.theme-transition *{
+  transition-property:background-color,color,border-color,box-shadow,text-decoration-color,fill,stroke;
+  transition-duration:520ms;
+  transition-timing-function:cubic-bezier(.22,.72,.22,1);
+}
+html.theme-transition .media-img{transition:opacity .42s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.loader{
+  display:grid;
+  place-items:center;
+  padding:28px;
+  background:var(--loader-bg,#f3f7fa);
+  opacity:1;
+  visibility:visible;
+  transition:opacity .55s cubic-bezier(.22,.72,.22,1),visibility .55s;
+}
+[data-theme="dark"] .loader{--loader-bg:#07111d}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{width:min(290px,82vw);animation:loader-arrive .65s cubic-bezier(.2,.75,.25,1) both}
+.loader-brand{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.loader-mark{width:42px;height:42px;border-radius:10px;border-color:#d5e1e8;background:#071522;color:#fff;box-shadow:0 5px 16px #102b3e20}
+.loader-name{font-size:11px;font-weight:850;letter-spacing:.13em;color:#173448}
+.loader-name span{margin-left:4px;color:#7792a4;font-weight:500}
+[data-theme="dark"] .loader-name{color:#f3f8fc}
+[data-theme="dark"] .loader-name span{color:#91a7b8}
+.loader-track{height:3px;overflow:hidden;border-radius:10px;background:#dce7ed}
+[data-theme="dark"] .loader-track{background:#20394b}
+.loader-progress{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#7baec6,#183f58);transition:width .24s ease-out}
+[data-theme="dark"] .loader-progress{background:linear-gradient(90deg,#a9d9eb,#dff5ff)}
+.loader-caption{display:flex;justify-content:space-between;gap:14px;margin-top:11px;color:#71899a;font-size:8px;font-weight:800;letter-spacing:.13em}
+[data-theme="dark"] .loader-caption{color:#8da7b9}
+@keyframes loader-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+/* An intentionally uneven gallery gives the network real editorial character. */
+@media(min-width:861px){
+  .world-grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(118px,auto);gap:18px}
+  .world-spawn{grid-column:span 7;grid-row:span 2;min-height:540px}
+  .world-grid>.world-tile:nth-child(2),.world-grid>.world-tile:nth-child(3){grid-column:span 5;min-height:261px}
+  .world-leaderboard{grid-column:span 5;min-height:270px}
+  .world-crates{grid-column:span 7;min-height:270px}
+}
+.world-tile{border-radius:17px;transition:border-color .3s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+.world-tile .media-img{transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .42s ease}
+.world-tile:hover{transform:translateY(-3px);box-shadow:0 20px 44px #173a501c}
+.world-tile:hover .media-img{transform:scale(1.045)}
+.world-tile-copy h3{letter-spacing:-.045em}
+.world-tile-copy p{max-width:34ch}
+.mode-image,.vote-image{overflow:hidden}
+.mode-image .media-img,.vote-image .media-img{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .42s ease}
+.mode-image:hover .media-img,.vote-image:hover .media-img{transform:scale(1.035)}
+.will-reveal{transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.header-cta,.hero-play,.button-primary,.button-secondary,.discord-button,.copy-button{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .3s,color .3s,border-color .3s,box-shadow .3s}
+@media(max-width:860px){
+  .world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .world-spawn{grid-column:1/-1;grid-row:auto;min-height:350px}
+  .world-grid>.world-tile:nth-child(n+2){grid-column:auto;min-height:250px}
+  .world-crates{grid-column:1/-1!important;min-height:280px!important}
+}
+@media(max-width:560px){
+  .world-grid{grid-template-columns:1fr;gap:12px}
+  .world-spawn,.world-grid>.world-tile:nth-child(n+2),.world-crates{grid-column:1!important;min-height:245px!important}
+  .world-spawn{min-height:300px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.theme-transition,html.theme-transition *{transition:none!important}
+  .loader-content{animation:none}
+  .world-tile,.will-reveal,.media-img{transition:none!important;transform:none!important}
+}

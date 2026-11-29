@@ -144,11 +144,60 @@
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll(".edition,.world-card,.vote-info,.community-panel").forEach(element => {
+    document.querySelectorAll(".edition,.world-card,.vote-info,.community-panel,.guide-panel").forEach(element => {
       element.classList.add("reveal-ready");
       reveal.observe(element);
     });
   }
+
+
+  // Accessible edition tabs for the connection walkthrough.
+  const guideTabs = [...document.querySelectorAll("[data-guide]")];
+  const guidePanels = [...document.querySelectorAll("[data-guide-panel]")];
+  guideTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const selected = tab.dataset.guide;
+      guideTabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle("is-selected", active);
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+      guidePanels.forEach(panel => {
+        panel.hidden = panel.dataset.guidePanel !== selected;
+      });
+    });
+    tab.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const index = guideTabs.indexOf(tab);
+      const next = event.key === "Home" ? 0 : event.key === "End" ? guideTabs.length - 1 :
+        (index + (event.key === "ArrowRight" ? 1 : -1) + guideTabs.length) % guideTabs.length;
+      guideTabs[next]?.focus();
+      guideTabs[next]?.click();
+    });
+  });
+
+  // Small reading progress indicator and a quiet back-to-top control.
+  const progressBar = document.querySelector(".scroll-progress span");
+  const backToTop = document.querySelector(".back-to-top");
+  let scrollFrame = 0;
+  const updateScrollUI = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(100, Math.max(0, window.scrollY / maxScroll * 100)) : 0;
+    if (progressBar) progressBar.style.width = progress + "%";
+    backToTop?.classList.toggle("visible", window.scrollY > 650);
+  };
+  window.addEventListener("scroll", () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      updateScrollUI();
+      scrollFrame = 0;
+    });
+  }, { passive: true });
+  window.addEventListener("resize", updateScrollUI, { passive: true });
+  backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" }));
+  updateScrollUI();
 
   if ("IntersectionObserver" in window) {
     const links = [...document.querySelectorAll(".nav a")];

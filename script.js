@@ -266,4 +266,78 @@
   document.querySelectorAll("img").forEach(image => {
     image.addEventListener("error", () => image.classList.add("image-missing"), { once: true });
   });
+
+  // Support form: posts only to an owner-configured backend; never fakes ticket creation.
+  // Set this to the HTTPS endpoint after the owner deploys the support API.
+  const SUPPORT_API_URL = "";
+  const supportForm = document.querySelector("#support-form");
+  const supportStatus = document.querySelector("#support-status");
+  const supportSubmit = supportForm?.querySelector('button[type="submit"]');
+  const setSupportStatus = (message, state = "") => {
+    if (!supportStatus) return;
+    supportStatus.replaceChildren(document.createTextNode(message));
+    supportStatus.classList.remove("is-error", "is-success");
+    if (state) supportStatus.classList.add("is-" + state);
+  };
+  supportForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!supportForm.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(supportForm).entries());
+    if (values.website) {
+      setSupportStatus("Unable to submit this request. Please try again.", "error");
+      return;
+    }
+    if (!SUPPORT_API_URL) {
+      setSupportStatus("Support ticket submissions are not connected yet. Please use the official Discord while the team sets up the ticket service.", "error");
+      return;
+    }
+    const payload = {
+      name: String(values.name || "").trim(),
+      category: String(values.category || ""),
+      subject: String(values.subject || "").trim(),
+      message: String(values.message || "").trim()
+    };
+    if (payload.name.length < 2 || payload.subject.length < 3 || payload.message.length < 10) {
+      setSupportStatus("Please check the fields and provide a little more detail.", "error");
+      return;
+    }
+    if (supportSubmit) {
+      supportSubmit.disabled = true;
+      supportSubmit.querySelector("span").textContent = "SENDING REQUEST…";
+    }
+    setSupportStatus("Sending your request securely…");
+    try {
+      const response = await fetch(SUPPORT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        credentials: "omit",
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || "The support service could not accept your request.");
+      if (typeof result.ticketUrl !== "string" || !/^https:\/\//i.test(result.ticketUrl)) {
+        throw new Error("The support service response was incomplete. Please contact the team on Discord.");
+      }
+      const safeUrl = new URL(result.ticketUrl);
+      if (safeUrl.protocol !== "https:") throw new Error("The support service returned an unsafe ticket link.");
+      setSupportStatus("Your ticket has been created. Save this private link to return to your conversation: ", "success");
+      const link = document.createElement("a");
+      link.href = safeUrl.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "OPEN YOUR PRIVATE TICKET ↗";
+      supportStatus.append(link);
+      supportForm.reset();
+    } catch (error) {
+      setSupportStatus(error instanceof TypeError
+        ? "We couldn't reach the support service. Please try again later or contact the team on Discord."
+        : (error.message || "Your request could not be submitted. Please try again later."), "error");
+    } finally {
+      if (supportSubmit) {
+        supportSubmit.disabled = false;
+        supportSubmit.querySelector("span").textContent = "CREATE SUPPORT TICKET";
+      }
+    }
+  });
+
 })();

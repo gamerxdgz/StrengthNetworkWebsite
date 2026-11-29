@@ -4,25 +4,41 @@ An original, responsive landing page for StrengthNetwork.
 
 ## Run locally
 
-Open `index.html` in a browser, or use a local static server.
+Open `index.html` in a browser, or run a local static server from the project folder.
 
-## Project files
+## Project structure
 
-- `index.html` — page structure and content
-- `styles.css` — visual system, responsive layout, image treatments and animations
-- `script.js` — navigation, copy-to-clipboard and loading behavior
+- `index.html` — semantic page structure, navigation, platform connection details and calls to action
+- `styles.css` — responsive design system, angled image panels, overlapping cards, placeholders and motion
+- `script.js` — mobile navigation, robust clipboard copy, graceful image fallbacks, loading state and accessible motion behavior
+- `assets/` — original StrengthNetwork screenshots (add the files listed below)
 
-## Design and asset policy
+## Add your server screenshots
 
-- The page uses an original StrengthNetwork visual identity and content.
-- The composition uses broad visual inspiration from modern Minecraft community sites: a cinematic hero, angled gameplay panels, overlapping information cards and a simple footer.
-- No ArchMC source code, images, logo, text, or proprietary assets are included.
-- Hero and gameplay panels currently use original CSS-based placeholder artwork. Replace these areas with screenshots captured from StrengthNetwork's own server, or assets the team has permission to use. Comments in `index.html` identify the intended image locations.
-- DM Sans and Space Grotesk are loaded from Google Fonts and are distributed under the SIL Open Font License. For self-hosting, use the official font files and retain their license notices.
-- No analytics, trackers, advertising scripts, or third-party JavaScript libraries are included.
+Place your own screenshots in `assets/` with these exact names:
+
+| File | Used for | Suggested dimensions |
+|---|---|---:|
+| `hero.webp` | Wide top hero | 1920 × 900 |
+| `java.webp` | Java gameplay panel | 1600 × 1000 |
+| `bedrock.webp` | Bedrock gameplay panel | 1600 × 1000 |
+| `eaglercraft.webp` | Eaglercraft gameplay panel | 1600 × 1000 |
+| `community.webp` | Vote/community panel | 1600 × 1000 |
+
+The CSS artwork remains visible if an image has not been added yet. The hero image loads eagerly; lower-page images use lazy loading.
+
+## Originality, licensing and safety
+
+- The visual identity, layout implementation, page copy and CSS artwork are original to this project.
+- The design takes broad inspiration from modern Minecraft community-site conventions, not any one site's proprietary implementation.
+- No ArchMC logo, screenshots, source code, copy, or other proprietary assets are included.
+- Only use screenshots made by the StrengthNetwork team or assets the team has permission to publish.
+- DM Sans and Space Grotesk are distributed under the SIL Open Font License and loaded from Google Fonts. For self-hosting, use official font files and retain their license notices.
+- No analytics, tracking scripts, advertisements, third-party JavaScript libraries, or external image hosts are used.
+- The page uses no framework or build step.
 
 ## Before production
 
-The repository was initially empty, so existing application and support form backend integrations could not be recovered from source. The current design links users to the community Discord; staff applications and private support ticket submission need their approved backend endpoints wired in before launch.
+The repository was initially empty, so existing staff-application and private-support backend integrations could not be recovered. The current calls to action direct visitors to the community Discord; connect approved application/support endpoints if the team wants those workflows on the site.
 
-Confirm server addresses, Discord invite, voting destination, and any live status integration with the server team before publishing.
+Confirm server addresses, Discord invite, voting destination, legal wording and any live-status claims with the server team before launch. The site is not affiliated with or endorsed by Mojang or Microsoft.

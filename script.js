@@ -340,4 +340,77 @@
     }
   });
 
+
+  // Staff applications: submissions stay disabled until the owner deploys the API.
+  // Never place Discord bot tokens or other secrets in this public frontend.
+  const STAFF_APPLICATION_API_URL = "";
+  const staffApplicationForm = document.querySelector("#staff-application-form");
+  const applicationStatus = document.querySelector("#application-status");
+  const applicationSubmit = staffApplicationForm?.querySelector('button[type="submit"]');
+  const setApplicationStatus = (message, state = "") => {
+    if (!applicationStatus) return;
+    applicationStatus.textContent = message;
+    applicationStatus.classList.remove("is-error", "is-success");
+    if (state) applicationStatus.classList.add("is-" + state);
+  };
+  staffApplicationForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!staffApplicationForm.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(staffApplicationForm).entries());
+    if (values.website) {
+      setApplicationStatus("Unable to submit this application. Please try again.", "error");
+      return;
+    }
+    if (!STAFF_APPLICATION_API_URL) {
+      setApplicationStatus("Online applications are not connected yet. Please contact the team through the official Discord until the application service is configured.", "error");
+      return;
+    }
+    const payload = {
+      minecraftUsername: String(values.minecraftUsername || "").trim(),
+      discordUsername: String(values.discordUsername || "").trim(),
+      position: String(values.position || "").trim(),
+      playtime: String(values.playtime || "").trim(),
+      whyChooseYou: String(values.whyChooseYou || "").trim(),
+      cheatingResponse: String(values.cheatingResponse || "").trim(),
+      availability: String(values.availability || "").trim()
+    };
+    if (payload.minecraftUsername.length < 2 || payload.discordUsername.length < 2 ||
+        payload.position.length < 2 || payload.playtime.length < 2 ||
+        payload.whyChooseYou.length < 20 || payload.cheatingResponse.length < 20 ||
+        payload.availability.length < 5) {
+      setApplicationStatus("Please check each answer and add a little more detail where needed.", "error");
+      return;
+    }
+    if (applicationSubmit) {
+      applicationSubmit.disabled = true;
+      applicationSubmit.querySelector("span").textContent = "SUBMITTING…";
+    }
+    setApplicationStatus("Submitting your application securely…");
+    try {
+      const response = await fetch(STAFF_APPLICATION_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        credentials: "omit",
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || "The application service could not accept your submission.");
+      if (typeof result.applicationId !== "string" || !/^[A-Za-z0-9_-]{4,40}$/.test(result.applicationId)) {
+        throw new Error("The application service response was incomplete. Please contact the team on Discord.");
+      }
+      setApplicationStatus("Application received. Your reference is " + result.applicationId + ". The team will review it through Discord.", "success");
+      staffApplicationForm.reset();
+    } catch (error) {
+      setApplicationStatus(error instanceof TypeError
+        ? "We couldn't reach the application service. Please try again later or contact the team on Discord."
+        : (error.message || "Your application could not be submitted. Please try again later."), "error");
+    } finally {
+      if (applicationSubmit) {
+        applicationSubmit.disabled = false;
+        applicationSubmit.querySelector("span").textContent = "SUBMIT APPLICATION";
+      }
+    }
+  });
+
+
 })();

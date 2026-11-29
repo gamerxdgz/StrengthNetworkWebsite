@@ -11,6 +11,7 @@ Open `index.html` in a browser, or run a local static server from the project fo
 - `index.html` — semantic page structure, navigation, platform connection details and calls to action
 - `styles.css` — responsive design system, angled image panels, overlapping cards, placeholders and motion
 - `script.js` — mobile navigation, robust clipboard copy, graceful image fallbacks, loading state and accessible motion behavior
+- Store navigation currently leads to an honest placeholder; replace it with the team's verified official checkout URL before launch.
 - `assets/` — original StrengthNetwork screenshots (add the files listed below)
 
 ## Add your server screenshots
@@ -41,4 +42,4 @@ The CSS artwork remains visible if an image has not been added yet. The hero ima
 
 The repository was initially empty, so existing staff-application and private-support backend integrations could not be recovered. The current calls to action direct visitors to the community Discord; connect approved application/support endpoints if the team wants those workflows on the site.
 
-Confirm server addresses, Discord invite, voting destination, legal wording and any live-status claims with the server team before launch. The site is not affiliated with or endorsed by Mojang or Microsoft.
+Confirm server addresses, Discord invite, voting destination, official store/checkout URL, legal wording and any live-status claims with the server team before launch. Do not substitute third-party server-listing store links: similarly named legacy listings may refer to a different server. The site is not affiliated with or endorsed by Mojang or Microsoft.

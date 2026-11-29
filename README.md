@@ -9,7 +9,7 @@ Open `index.html` in a browser, or run a local static server from the project fo
 ## Project structure
 
 - `index.html` — semantic page structure, navigation, platform connection details and calls to action
-- `styles.css` — responsive design system, angled image panels, overlapping cards, placeholders and motion
+- `styles.css` — responsive design system, original field-grid artwork, responsive platform panels and motion
 - `script.js` — mobile navigation, robust clipboard copy, graceful image fallbacks, loading state and accessible motion behavior
 - Store navigation currently leads to an honest placeholder; replace it with the team's verified official checkout URL before launch.
 - `assets/` — original StrengthNetwork screenshots (add the files listed below)
@@ -44,7 +44,7 @@ The CSS artwork remains visible if an image has not been added yet. The hero ima
 - Home — original network identity and primary route into the site
 - Play — Java, Bedrock and Eaglercraft connection details with copy controls
 - Vote — the currently listed voting destination
-- Store — intentionally unlinked until the team confirms its official shop URL
+- Store — visible placeholder; no checkout destination is linked until the team confirms its official shop URL
 - Help — short answers based only on the connection information currently published
 - Staff and Community — directs visitors to the published Discord invite
 

@@ -56,14 +56,95 @@ The CSS artwork remains visible if a screenshot has not been added yet. The opti
 - Vote — the currently listed voting destination
 - Store — visible placeholder; no checkout destination is linked until the team confirms its official shop URL
 - Help — short answers based only on the connection information currently published
-- Staff and Community — directs visitors to the published Discord invite
+- Our Team — community-focused staff introduction and application call to action
+- Get Involved — staff application form (requires the owner-configured application API)
+- Support — support ticket form (requires the owner-configured support API)
+- Community — directs visitors to the published Discord invite
 
 ## Before production
 
-The repository was initially empty, so existing staff-application and private-support backend integrations could not be recovered. The current calls to action direct visitors to the community Discord; connect approved application/support endpoints if the team wants those workflows on the site.
+The repository was initially empty, so existing staff-application and private-support backend integrations could not be recovered. The website includes frontend forms for both workflows, but neither form can deliver submissions until the owner deploys and configures the corresponding backend API. Until then, the forms clearly direct visitors to the official Discord.
 
 Confirm server addresses, Discord invite, voting destination, official store/checkout URL, legal wording and any live-status claims with the server team before launch. Do not substitute third-party server-listing store links: similarly named legacy listings may refer to a different server. The site is not affiliated with or endorsed by Mojang or Microsoft.
 
+
+
+## Staff application integration
+
+The Our Team section links to the Get Involved application form. The form collects a Minecraft username, Discord username, requested position, time playing on StrengthNetwork, reasons for applying, a response to a cheating scenario, and usual availability. It validates the fields in the browser and includes a basic hidden honeypot. It does **not** claim an application was submitted when the API is missing.
+
+### 1. Configure the frontend endpoint
+
+Open `script.js` and find:
+
+```js
+const STAFF_APPLICATION_API_URL = "";
+```
+
+After the application backend is deployed with HTTPS, replace the empty string with its public submission endpoint, for example:
+
+```js
+const STAFF_APPLICATION_API_URL = "https://api.example.com/v1/staff-applications";
+```
+
+The example domain is a placeholder. Replace it with the exact endpoint supplied by the owner. This file is public: never put a Discord bot token, webhook URL containing a secret, database password, or private API key here.
+
+### 2. Request format
+
+The browser sends a JSON `POST` request with `Content-Type: application/json`:
+
+```json
+{
+  "minecraftUsername": "PlayerName",
+  "discordUsername": "playername",
+  "position": "Moderator",
+  "playtime": "Around six months",
+  "whyChooseYou": "I enjoy helping players and can stay calm...",
+  "cheatingResponse": "I would gather the relevant evidence and follow staff procedure...",
+  "availability": "Weekday evenings, Pacific time"
+}
+```
+
+The backend must independently validate all fields and enforce sensible length limits. Do not trust browser validation. Reject unexpected fields if practical, trim input, and safely encode user-provided content before displaying it in a dashboard or Discord message.
+
+### 3. Success response
+
+Only after the application has been safely stored and the staff notification has been queued, return a 2xx response with a JSON application reference:
+
+```json
+{
+  "applicationId": "SN-APP-1042"
+}
+```
+
+The frontend accepts an `applicationId` containing 4–40 letters, numbers, underscores, or hyphens. Do not return the applicant's answers or staff-only data in the success response. For errors, return a non-2xx status and a short visitor-safe response, such as `{"message":"Please try again later."}`. Never return stack traces.
+
+### 4. Backend and Discord setup
+
+1. Deploy a server-side API using a host that supports HTTPS and private environment secrets. GitHub Pages only serves static files; it cannot run the application API or Discord bot.
+2. Create a database/table for applications with a generated internal ID, submission timestamp, status, and the submitted answers. Restrict database access to the backend and authorized staff.
+3. Validate and normalize every field server-side. Add request-size limits, rate limiting, spam protection, and a retention/deletion policy. The honeypot is only a basic signal and is not enough on its own.
+4. Configure CORS to allow only the exact published website origin. Do not use wildcard CORS with credentials.
+5. Configure a Discord bot or server-side notification service to post a concise application alert into a staff-only channel. Keep the full application private and visible only to authorized reviewers. Avoid posting applicants' full answers into public channels.
+6. Store the Discord bot token and any webhook secret in the hosting provider's encrypted server-side secret settings. Never place these values in this repository or browser JavaScript.
+7. Ensure staff access is permission-checked on every action. If using Discord interactions, verify Discord request signatures. Do not trust user-supplied role names, IDs, or claims of staff status.
+8. Queue and retry Discord notifications if Discord is temporarily unavailable. Do not discard an application just because notification delivery fails.
+9. Test the entire flow with a test application and a non-staff Discord account before enabling public submissions.
+
+### 5. Launch checklist
+
+- [ ] Confirm the staff positions currently open with the StrengthNetwork owner.
+- [ ] Deploy the HTTPS application API and private database.
+- [ ] Configure server-side validation, rate limits, spam protection, and exact-origin CORS.
+- [ ] Create the bot/notification integration and a staff-only review channel.
+- [ ] Add bot credentials only to encrypted server-side secrets.
+- [ ] Set `STAFF_APPLICATION_API_URL` in `script.js` to the real endpoint.
+- [ ] Submit a test application and confirm it is stored exactly once.
+- [ ] Confirm only authorized staff can review it.
+- [ ] Test invalid fields, spam limits, Discord outages, and safe error messages.
+- [ ] Publish a privacy/retention notice and a fallback contact method.
+
+**Important:** the repository contains the staff application UI and a documented API contract, not a deployed application backend or Discord bot. The form remains clearly marked as not connected until the owner completes these steps.
 
 ## Private Support Center integration
 

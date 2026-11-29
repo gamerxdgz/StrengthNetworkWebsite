@@ -144,7 +144,7 @@
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll(".edition,.world-card,.vote-info,.store,.community-panel").forEach(element => {
+    document.querySelectorAll(".edition,.world-card,.vote-info,.community-panel").forEach(element => {
       element.classList.add("reveal-ready");
       reveal.observe(element);
     });

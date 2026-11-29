@@ -4,7 +4,11 @@ const themeButtons = [...document.querySelectorAll(".theme-toggle")];
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const applyTheme = (theme) => {
   const light = theme === "light";
-  document.documentElement.dataset.theme = light ? "light" : "dark";
+  const root = document.documentElement;
+  root.classList.add("theme-transition");
+  root.dataset.theme = light ? "light" : "dark";
+  window.clearTimeout(window.__snThemeTimer);
+  window.__snThemeTimer = window.setTimeout(() => root.classList.remove("theme-transition"), 560);
   themeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(!light));
     button.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
@@ -25,18 +29,41 @@ themeButtons.forEach((button) => button.addEventListener("click", () => {
 
 
 const loader = document.querySelector("#loader");
-const hideLoader = () => {
-  if (!loader) return;
-  loader.classList.add("done");
-  document.body.classList.remove("loading");
+const loaderProgress = document.querySelector("#loader-progress");
+const loaderPercent = document.querySelector("#loader-percent");
+const loaderStatus = document.querySelector("#loader-status");
+const loaderStartedAt = performance.now();
+let loaderValue = 0;
+let loaderFrame = 0;
+let pageReady = document.readyState === "complete";
+const paintLoader = (value) => {
+  loaderValue = Math.max(loaderValue, Math.min(100, value));
+  if (loaderProgress) loaderProgress.style.width = `${loaderValue}%`;
+  if (loaderPercent) loaderPercent.textContent = `${Math.round(loaderValue).toString().padStart(2, "0")}%`;
+  if (loaderStatus && loaderValue >= 78) loaderStatus.textContent = "SETTING THE SCENE";
+};
+const animateLoader = () => {
+  if (!loader || loader.classList.contains("done")) return;
+  const target = pageReady ? 100 : 88;
+  const step = pageReady ? 1.9 : 0.22;
+  paintLoader(loaderValue + (target - loaderValue) * (pageReady ? 0.12 : 0.035) + step);
+  if (pageReady && loaderValue >= 99.5 && performance.now() - loaderStartedAt >= 720) {
+    paintLoader(100);
+    window.setTimeout(() => {
+      loader.classList.add("done");
+      document.body.classList.remove("loading");
+    }, 180);
+    return;
+  }
+  loaderFrame = window.requestAnimationFrame(animateLoader);
 };
 document.body.classList.add("loading");
-if (document.readyState === "complete") {
-  window.setTimeout(hideLoader, 180);
-} else {
-  window.addEventListener("load", () => window.setTimeout(hideLoader, 180), { once: true });
-  window.setTimeout(hideLoader, 3500);
-}
+if (loader) loaderFrame = window.requestAnimationFrame(animateLoader);
+window.addEventListener("load", () => { pageReady = true; }, { once: true });
+window.setTimeout(() => {
+  pageReady = true;
+  if (loader && !loader.classList.contains("done") && !loaderFrame) loaderFrame = window.requestAnimationFrame(animateLoader);
+}, 4500);
 
 // Hide missing local image files gracefully so the original CSS artwork remains visible.
 document.querySelectorAll(".media-img").forEach((image) => {

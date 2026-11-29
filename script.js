@@ -1,5 +1,29 @@
 "use strict";
 
+const themeButton = document.querySelector(".theme-toggle");
+const themeIcon = themeButton?.querySelector(".theme-icon");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const applyTheme = (theme) => {
+  const light = theme === "light";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  if (themeButton) {
+    themeButton.setAttribute("aria-pressed", String(light));
+    themeButton.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    themeButton.title = light ? "Switch to dark mode" : "Switch to light mode";
+  }
+  if (themeIcon) themeIcon.textContent = light ? "☾" : "☼";
+  if (themeMeta) themeMeta.setAttribute("content", light ? "#f3f8fb" : "#07111d");
+};
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("sn-theme") === "light" ? "light" : "dark"; } catch {}
+applyTheme(savedTheme);
+themeButton?.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(next);
+  try { localStorage.setItem("sn-theme", next); } catch {}
+});
+
+
 const loader = document.querySelector("#loader");
 const hideLoader = () => {
   if (!loader) return;

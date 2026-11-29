@@ -178,27 +178,56 @@ if ("IntersectionObserver" in window) {
 }
 
 
-// Original decorative Minecraft-inspired snowfall. No external library or assets.
+// Original document-bound pixel snowfall. Particles live in the page, not the viewport.
 (() => {
   const layer = document.querySelector(".snowfall");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (!layer || reduceMotion.matches) return;
-  const count = window.matchMedia("(max-width: 620px)").matches ? 15 : 26;
-  const glyphs = ["❄","✣","❅"];
-  for (let i = 0; i < count; i += 1) {
-    const flake = document.createElement("span");
-    flake.className = "snowflake";
-    flake.textContent = glyphs[i % glyphs.length];
-    flake.style.setProperty("--x", `${(i * 37 + 11) % 100}%`);
-    flake.style.setProperty("--size", `${7 + ((i * 13) % 9)}px`);
-    flake.style.setProperty("--alpha", `${0.22 + ((i * 7) % 35) / 100}`);
-    flake.style.setProperty("--duration", `${17 + ((i * 11) % 18)}s`);
-    flake.style.setProperty("--delay", `-${(i * 3) % 27}s`);
-    flake.style.setProperty("--drift", `${((i * 19) % 65) - 32}px`);
-    layer.append(flake);
+
+  const makeSnow = () => {
+    const pageHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight,
+      window.innerHeight
+    );
+    layer.style.height = `${pageHeight}px`;
+    layer.replaceChildren();
+
+    const compact = window.matchMedia("(max-width: 620px)").matches;
+    const count = compact ? 18 : 34;
+    for (let i = 0; i < count; i += 1) {
+      const flake = document.createElement("span");
+      flake.className = "snowflake";
+      flake.setAttribute("aria-hidden", "true");
+      const seed = (i * 73 + 29) % 997;
+      const y = Math.round((seed / 997) * Math.max(0, pageHeight - 160));
+      const size = compact ? 5 + (i % 4) : 6 + (i % 5);
+      flake.style.setProperty("--x", `${(i * 47 + 13) % 100}%`);
+      flake.style.setProperty("--start-y", `${y}px`);
+      flake.style.setProperty("--size", `${size}px`);
+      flake.style.setProperty("--alpha", `${0.22 + (i % 5) * 0.045}`);
+      flake.style.setProperty("--duration", `${13 + (i % 9) * 1.35}s`);
+      flake.style.setProperty("--delay", `${-((i * 7) % 23)}s`);
+      flake.style.setProperty("--drift", `${((i * 17) % 81) - 40}px`);
+      flake.style.setProperty("--fall", `${260 + (i % 7) * 75}px`);
+      layer.append(flake);
+    }
+  };
+
+  let resizeFrame = 0;
+  const scheduleSnowLayout = () => {
+    window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(makeSnow);
+  };
+  makeSnow();
+  window.addEventListener("load", scheduleSnowLayout, { once: true });
+  window.addEventListener("resize", scheduleSnowLayout, { passive: true });
+  if ("ResizeObserver" in window) {
+    const pageObserver = new ResizeObserver(scheduleSnowLayout);
+    pageObserver.observe(document.querySelector("main"));
+    pageObserver.observe(document.querySelector(".site-footer"));
   }
   document.addEventListener("visibilitychange", () => {
-    layer.style.animationPlayState = document.hidden ? "paused" : "running";
     layer.querySelectorAll(".snowflake").forEach((flake) => {
       flake.style.animationPlayState = document.hidden ? "paused" : "running";
     });
